@@ -240,6 +240,18 @@ function corridorIsMoving() {
       await page.goto(base + '/');
       const recentPosts = await page.locator('.post-gallery .post-entry > a').evaluateAll(links => links.map(a => a.pathname));
       assert.deepEqual(recentPosts, allPosts);
+      const traffic = page.locator('.street-traveller');
+      assert.equal(await traffic.count(), 5);
+      const positions = () => traffic.evaluateAll(items => items.map(el => getComputedStyle(el).transform));
+      const initial = await positions();
+      await page.waitForFunction(previous => [...document.querySelectorAll('.street-traveller')].every((el, i) => getComputedStyle(el).transform !== previous[i]), initial);
+      const pause = page.getByRole('button', {name:'Pause background motion'});
+      await pause.click();
+      assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationPlayState === 'paused')));
+      await page.getByRole('button', {name:'Resume background motion'}).click();
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationName === 'none')));
+      await page.emulateMedia({reducedMotion:'no-preference'});
       await page.goto(base + '/about/');
       await page.emulateMedia({media:'print'});
       assert.equal(await page.locator('.about-actions').isVisible(), false);
