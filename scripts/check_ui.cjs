@@ -248,6 +248,25 @@ function corridorIsMoving() {
       const pause = page.getByRole('button', {name:'Pause background motion'});
       await pause.click();
       assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationPlayState === 'paused')));
+
+      // Sample the stance phase in SVG units. A sliding foot can look like skating even when the legs move.
+      const stance = await page.locator('.walker-1').evaluate(walker => {
+        const shoe = walker.querySelector('.near-leg .walker-shoe');
+        const cycle = shoe.getAnimations()[0].effect.getTiming().duration;
+        const animations = walker.getAnimations({subtree:true});
+        function sample(phase) {
+          for (const animation of animations) {
+            const timing = animation.effect.getTiming();
+            animation.currentTime = (animation.effect.target === walker ? 16000 : 0) + timing.delay + cycle * phase;
+          }
+          const toScene = walker.ownerSVGElement.getScreenCTM().inverse().multiply(shoe.getScreenCTM());
+          return new DOMPoint(0, 1.4).matrixTransform(toScene);
+        }
+        const plant = sample(.12), transfer = sample(.40), swing = sample(.78);
+        return {drift:Math.hypot(plant.x-transfer.x, plant.y-transfer.y), lift:plant.y-swing.y};
+      });
+      assert.ok(stance.drift < .55, 'The planted shoe stays on one spot on the sidewalk');
+      assert.ok(stance.lift > 1.6, 'The swinging shoe clears the sidewalk');
       await page.getByRole('button', {name:'Resume background motion'}).click();
       await page.emulateMedia({reducedMotion:'reduce'});
       assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationName === 'none')));

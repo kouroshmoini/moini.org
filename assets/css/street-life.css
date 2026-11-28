@@ -1,72 +1,166 @@
-/* Distances are in the illustration's 720-unit coordinate system. */
+/* The street is 720 SVG units wide. Routes start and end beyond its edges. */
 .street-traveller {
-  transform: translateX(var(--rest));
   --start: -90px;
   --end: 810px;
+  transform: translateX(var(--rest));
 }
 .street-car-far, .walker-2 {
   --start: 810px;
   --end: -90px;
 }
 .street-car-far {
-  color: #699c92;
+  color: #75968e;
   --rest: 540px;
-  --trip: 17s;
-  --offset: -4.8s;
+  --trip: 18s;
+  --offset: -5.4s;
 }
 .street-car-near {
-  color: #ce805e;
+  color: #bd806c;
   --rest: 164px;
-  --trip: 14s;
-  --offset: -4s;
+  --trip: 16s;
+  --offset: -4.4s;
 }
+/* One stride moves 14.67 local units. Match cadence to route speed and figure scale. */
 .walker-1 {
-  color: #e4bc73;
+  --coat: #c6a16c;
+  --skin: #ae7d61;
   --rest: 110px;
   --trip: 67s;
   --offset: -16s;
-  --step: .49s;
+  --stride: .961s;
+  --phase: -.22s;
 }
 .walker-2 {
-  color: #804e51;
+  --coat: #955f61;
+  --skin: #d3a07b;
   --rest: 374px;
   --trip: 59s;
   --offset: -27s;
-  --step: .44s;
+  --stride: .962s;
+  --phase: -.57s;
 }
 .walker-3 {
-  color: #315f6a;
+  --coat: #477679;
+  --skin: #ad7a60;
   --rest: 612px;
   --trip: 76s;
   --offset: -59s;
-  --step: .54s;
+  --stride: 1.189s;
+  --phase: -.88s;
 }
+.street-scene {
+  --sky: #b5d2d1;
+  --hill: #91b0a6;
+  --road: #899794;
+  --tree: #63836e;
+}
+.street-switch:checked ~ .street-scene .street-haze { opacity: .12; }
 .street-headlight-beam { opacity: 0; }
-.street-switch:checked ~ .street-scene .street-headlight-beam { opacity: .32; }
+.street-switch:checked ~ .street-scene .street-headlight-beam { opacity: .64; }
+.far-leg { color: #565a55; --limb-phase: calc(var(--phase) - var(--stride) / 2); }
+.near-leg { color: #384442; --limb-phase: var(--phase); }
+.walker-thigh { transform: rotate(-18deg); }
+.walker-shin { transform: rotate(27deg); }
+.walker-shoe { transform: rotate(-9deg); }
+.far-leg .walker-thigh { transform: rotate(12deg); }
+.far-leg .walker-shin { transform: rotate(8deg); }
+.far-leg .walker-shoe { transform: rotate(-20deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   .street-traveller {
     animation: street-pass var(--trip) linear var(--offset) infinite;
   }
-  .street-limb {
-    transform-origin: 0 -10px;
-    animation: street-stride var(--step) ease-in-out infinite alternate;
+  .walker-thigh, .walker-shin, .walker-shoe, .walker-weight,
+  .walker-far-arm, .walker-near-arm {
+    animation-duration: var(--stride);
+    animation-delay: var(--limb-phase, var(--phase));
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    transform-origin: 0 0;
   }
-  .stride-back, .street-arm { animation-direction: alternate-reverse; }
-  .street-arm { transform-origin: 0 -19px; }
-  .walker-2 .street-limb { animation-delay: -.26s; }
-  .walker-3 .street-limb { animation-delay: -.15s; }
+  .walker-thigh { animation-name: street-thigh; }
+  .walker-shin { animation-name: street-shin; }
+  .walker-shoe { animation-name: street-shoe; }
+  .walker-weight { animation-name: street-weight; animation-timing-function: ease-in-out; }
+  .walker-near-arm, .walker-far-arm {
+    animation-name: street-arm;
+    animation-timing-function: ease-in-out;
+    transform-origin: -.4px -22.4px;
+  }
+  .walker-far-arm { animation-delay: calc(var(--phase) - var(--stride) / 2); }
   .background-motion-paused .street-traveller,
-  .background-motion-paused .street-limb {
-    animation-play-state: paused;
-  }
+  .background-motion-paused .street-walker * { animation-play-state: paused; }
 }
 
 @keyframes street-pass {
   from { transform: translateX(var(--start)); }
   to { transform: translateX(var(--end)); }
 }
-@keyframes street-stride {
-  from { transform: rotate(-23deg); }
-  to { transform: rotate(23deg); }
+@keyframes street-weight {
+  0%, 50%, 100% { transform: translateY(0); }
+  25%, 75% { transform: translateY(-.55px); }
+}
+@keyframes street-arm {
+  0%, 100% { transform: rotate(17deg); }
+  50% { transform: rotate(-19deg); }
+}
+
+/* Joint angles for a planted heel, weight transfer, toe-off, and a bent-knee swing.
+   The shoe counter-rotates so its sole settles flat through the stance phase. */
+@keyframes street-thigh {
+  0% { transform: rotate(-22.9deg); }
+  10% { transform: rotate(-23.0deg); }
+  20% { transform: rotate(-15.2deg); }
+  25% { transform: rotate(-12.3deg); }
+  30% { transform: rotate(-11.0deg); }
+  40% { transform: rotate(-9.0deg); }
+  50% { transform: rotate(-9.5deg); }
+  55% { transform: rotate(-10.0deg); }
+  60% { transform: rotate(-6.0deg); }
+  65% { transform: rotate(-4.4deg); }
+  70% { transform: rotate(-12.3deg); }
+  75% { transform: rotate(-26.6deg); }
+  80% { transform: rotate(-40.9deg); }
+  85% { transform: rotate(-47.6deg); }
+  90% { transform: rotate(-44.3deg); }
+  95% { transform: rotate(-32.8deg); }
+  100% { transform: rotate(-22.9deg); }
+}
+@keyframes street-shin {
+  0% { transform: rotate(9.5deg); }
+  10% { transform: rotate(21.5deg); }
+  20% { transform: rotate(18.0deg); }
+  25% { transform: rotate(18.3deg); }
+  30% { transform: rotate(21.6deg); }
+  40% { transform: rotate(29.9deg); }
+  50% { transform: rotate(44.2deg); }
+  55% { transform: rotate(52.6deg); }
+  60% { transform: rotate(51.6deg); }
+  65% { transform: rotate(48.8deg); }
+  70% { transform: rotate(57.0deg); }
+  75% { transform: rotate(71.5deg); }
+  80% { transform: rotate(80.4deg); }
+  85% { transform: rotate(74.1deg); }
+  90% { transform: rotate(54.8deg); }
+  95% { transform: rotate(27.1deg); }
+  100% { transform: rotate(9.5deg); }
+}
+@keyframes street-shoe {
+  0% { transform: rotate(3.4deg); }
+  10% { transform: rotate(1.6deg); }
+  20% { transform: rotate(-2.9deg); }
+  25% { transform: rotate(-6.0deg); }
+  30% { transform: rotate(-10.7deg); }
+  40% { transform: rotate(-20.9deg); }
+  50% { transform: rotate(-24.7deg); }
+  55% { transform: rotate(-21.3deg); }
+  60% { transform: rotate(-18.5deg); }
+  65% { transform: rotate(-24.4deg); }
+  70% { transform: rotate(-37.7deg); }
+  75% { transform: rotate(-45.0deg); }
+  80% { transform: rotate(-40.6deg); }
+  85% { transform: rotate(-30.0deg); }
+  90% { transform: rotate(-17.0deg); }
+  95% { transform: rotate(-3.3deg); }
+  100% { transform: rotate(3.4deg); }
 }
