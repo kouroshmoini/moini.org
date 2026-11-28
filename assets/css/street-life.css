@@ -1,0 +1,72 @@
+/* Distances are in the illustration's 720-unit coordinate system. */
+.street-traveller {
+  transform: translateX(var(--rest));
+  --start: -90px;
+  --end: 810px;
+}
+.street-car-far, .walker-2 {
+  --start: 810px;
+  --end: -90px;
+}
+.street-car-far {
+  color: #699c92;
+  --rest: 540px;
+  --trip: 17s;
+  --offset: -4.8s;
+}
+.street-car-near {
+  color: #ce805e;
+  --rest: 164px;
+  --trip: 14s;
+  --offset: -4s;
+}
+.walker-1 {
+  color: #e4bc73;
+  --rest: 110px;
+  --trip: 67s;
+  --offset: -16s;
+  --step: .49s;
+}
+.walker-2 {
+  color: #804e51;
+  --rest: 374px;
+  --trip: 59s;
+  --offset: -27s;
+  --step: .44s;
+}
+.walker-3 {
+  color: #315f6a;
+  --rest: 612px;
+  --trip: 76s;
+  --offset: -59s;
+  --step: .54s;
+}
+.street-headlight-beam { opacity: 0; }
+.street-switch:checked ~ .street-scene .street-headlight-beam { opacity: .32; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .street-traveller {
+    animation: street-pass var(--trip) linear var(--offset) infinite;
+  }
+  .street-limb {
+    transform-origin: 0 -10px;
+    animation: street-stride var(--step) ease-in-out infinite alternate;
+  }
+  .stride-back, .street-arm { animation-direction: alternate-reverse; }
+  .street-arm { transform-origin: 0 -19px; }
+  .walker-2 .street-limb { animation-delay: -.26s; }
+  .walker-3 .street-limb { animation-delay: -.15s; }
+  .background-motion-paused .street-traveller,
+  .background-motion-paused .street-limb {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes street-pass {
+  from { transform: translateX(var(--start)); }
+  to { transform: translateX(var(--end)); }
+}
+@keyframes street-stride {
+  from { transform: rotate(-23deg); }
+  to { transform: rotate(23deg); }
+}
