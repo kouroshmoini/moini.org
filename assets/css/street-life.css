@@ -9,20 +9,20 @@
   --end: -90px;
 }
 .street-car-far {
-  color: #75968e;
+  color: #7d8984;
   --rest: 540px;
   --trip: 18s;
   --offset: -5.4s;
 }
 .street-car-near {
-  color: #bd806c;
+  color: #958980;
   --rest: 164px;
   --trip: 16s;
   --offset: -4.4s;
 }
 /* One stride moves 14.67 local units. Match cadence to route speed and figure scale. */
 .walker-1 {
-  --coat: #c6a16c;
+  --coat: #9d927e;
   --skin: #ae7d61;
   --rest: 110px;
   --trip: 67s;
@@ -31,7 +31,7 @@
   --phase: -.22s;
 }
 .walker-2 {
-  --coat: #955f61;
+  --coat: #756b69;
   --skin: #d3a07b;
   --rest: 374px;
   --trip: 59s;
@@ -40,7 +40,7 @@
   --phase: -.57s;
 }
 .walker-3 {
-  --coat: #477679;
+  --coat: #606d70;
   --skin: #ad7a60;
   --rest: 612px;
   --trip: 76s;
@@ -48,13 +48,40 @@
   --stride: 1.189s;
   --phase: -.88s;
 }
-.street-scene {
-  --sky: #b5d2d1;
-  --hill: #91b0a6;
-  --road: #899794;
-  --tree: #63836e;
+.street-exhibit .street-scene {
+  --sky: #c2cccd;
+  --walk: #c5c3b6;
+  --road: #9a9e99;
+  --lamp: #dedfd1;
+  --glass-top: #7d8d8e;
+  --glass-bottom: #abb5b0;
+  --leaf-mid: #858e78;
+  --leaf-lit: #a0a68d;
+  --leaf-shade: #667360;
+  --room-opacity: 0;
 }
-.street-switch:checked ~ .street-scene .street-haze { opacity: .12; }
+.distant-roofs { fill: #8f9c97; }
+.glass-top { stop-color: var(--glass-top); }
+.glass-bottom { stop-color: var(--glass-bottom); }
+.room-light { fill: #efd6a6; opacity: var(--room-opacity); }
+.tree-timber { fill: currentColor; color: #65695e; }
+.day-cast { opacity: .18; }
+.street-exhibit .street-switch:checked ~ .street-scene {
+  --sky: #414e58;
+  --walk: #9c9d93;
+  --road: #687271;
+  --lamp: #e8dabc;
+  --glass-top: #647174;
+  --glass-bottom: #73807d;
+  --leaf-mid: #49594e;
+  --leaf-lit: #5f6d5e;
+  --leaf-shade: #3c4a40;
+}
+.street-switch:checked ~ .street-scene .warm-room { --room-opacity: .84; }
+.street-switch:checked ~ .street-scene .frontage { filter: brightness(.77); }
+.street-switch:checked ~ .street-scene .street-haze { opacity: .08; }
+.street-switch:checked ~ .street-scene .day-cast { opacity: 0; }
+.street-switch:checked ~ .street-scene .street-glow { opacity: .48; }
 .street-headlight-beam { opacity: 0; }
 .street-switch:checked ~ .street-scene .street-headlight-beam { opacity: .64; }
 .far-leg { color: #565a55; --limb-phase: calc(var(--phase) - var(--stride) / 2); }
