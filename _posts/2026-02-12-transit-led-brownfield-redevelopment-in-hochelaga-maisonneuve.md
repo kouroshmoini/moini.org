@@ -46,7 +46,7 @@ The proposal brings together **land-use planning, transit accessibility, and urb
 
 <div data-sequence="narrative" markdown="1">
 
-The site analysis combined **GIS mapping, land-use observation, historical research, and ecological context**. Historic development along Notre-Dame Street, former agricultural divisions, industrial buildings, and rail infrastructure help explain the present parcel pattern. The loss of historic waterways and extensive hard surfaces informed the report's attention to stormwater and green infrastructure.
+The team mapped the site’s industrial parcels alongside historical and ecological features. Historic development along Notre-Dame Street, former agricultural divisions, industrial buildings, and rail infrastructure help explain the present parcel pattern. The loss of historic waterways and extensive hard surfaces informed the report's attention to stormwater and green infrastructure. [Historical and ecological analysis]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=5)
 
 {% include figure.html src="/assets/uploads/revitalizing-hochelaga-maisonneuve/final-perm.jpg" alt="Historical and ecological analysis map of the study area." caption="Historical and ecological features used to interpret site conditions." %}
 
@@ -60,7 +60,7 @@ Large industrial plots and limited vegetation create both redevelopment opportun
 
 The vision is a district where housing, employment, public space, and everyday services reinforce one another. The proposal extends the surrounding street fabric into large industrial parcels and uses transit access to support a denser mix of uses.
 
-- **Transit-oriented development:** connect the site to a proposed tram line and the broader transit network.
+- **Transit-oriented development:** connect the site to a proposed tram line and the broader transit network. [Team report, Transit network and alignment comparison]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=10)
 - **Urban integration:** replace isolated large parcels with smaller blocks and connected walking routes.
 - **Public realm and green infrastructure:** combine gathering spaces, vegetation, and stormwater considerations.
 - **Everyday activity:** pair housing and employment with commercial, cultural, and recreational destinations that can support use beyond major events.
@@ -83,12 +83,12 @@ The team proposed a tunnel segment on Viau to manage steep sections and limit di
 
 ## Transit coverage
 
-The team used **500-metre buffers** to compare the proposed tram stops with existing métro coverage. The report identifies areas that could gain access around Ontario Street, Pierre-de-Coubertin, and the southern portion of the study area. Buffer coverage provides a spatial screening measure; it should not be read as a measured journey time or a detailed pedestrian network model.
+The team used **500-metre buffers** to compare the proposed tram stops with existing métro coverage. The report identifies areas that could gain access around Ontario Street, Pierre-de-Coubertin, and the southern portion of the study area. Buffer coverage provides a spatial screening measure; it should not be read as a measured journey time or a detailed pedestrian network model. [Team report, Stop access and coverage]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=14)
 
 {% include figure.html src="/assets/uploads/revitalizing-hochelaga-maisonneuve/stops.jpg" alt="Proposed tram stops shown alongside the existing transit network." caption="Proposed stop locations and their relationship to existing transit." %}
 {% include figure.html src="/assets/uploads/revitalizing-hochelaga-maisonneuve/Coverage.jpg" alt="Coverage map showing 500-metre zones around proposed tram and existing metro stops." caption="The report's 500-metre transit coverage analysis." %}
 
-The report also relates the alignment to Montréal's 2022 climate sensitivity mapping. Green tracks and planted corridors are proposed as part of a mobility strategy that considers heat and stormwater alongside access to schools, parks, and commercial areas.
+The report also relates the alignment to Montréal's 2022 climate sensitivity mapping. Green tracks and planted corridors are proposed as part of a mobility strategy that considers heat and stormwater alongside access to schools, parks, and commercial areas. [Team report, Climate sensitivity and green tracks]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=15)
 
 {% include comparison.html id="development-framework" title="Streets and built form" intro="The development framework translates the planning strategy into blocks, open spaces, and a street hierarchy." items=site.data.hochelaga.development %}
 
@@ -96,7 +96,7 @@ The report also relates the alignment to Montréal's 2022 climate sensitivity ma
 
 The land-use plan combines a predominantly residential district with mixed-use, institutional, industrial, and commercial functions. A proposed commercial corridor along Pierre-de-Coubertin connects to the tram and shared street. Industrial and institutional uses are concentrated toward the north to manage their relationship with housing.
 
-**3D massing and thematic mapping** make these relationships visible at both district and block scales. The following areas reproduce the source report's land-use table.
+**3D massing and thematic mapping** make these relationships visible at both district and block scales. The following areas reproduce the source report's land-use table. [Team report, Land-use table]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=19)
 
 {% include project-data.html %}
 
@@ -119,7 +119,7 @@ The proposed height strategy ranges from **3–4 storeys for residential buildin
 
 {% include project-statistics.html data=site.data.hochelaga.statistics %}
 
-The report's narrative projects **12,574 new dwellings** and a **population increase of 31,220**. Its land-use table separately lists **13,574 total dwellings**. These source labels are preserved here; the report does not reconcile the difference between the two dwelling figures. All figures describe the proposed scenario, rather than completed development.
+The report's narrative projects **12,574 new dwellings** and a **population increase of 31,220**. Its land-use table separately lists **13,574 total dwellings**. These source labels are preserved here; the report does not reconcile the difference between the two dwelling figures. All figures describe the proposed scenario, rather than completed development. [Team report, Building heights and development totals]({{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=20)
 
 The public PDF omits teammate and instructor names for privacy.
 

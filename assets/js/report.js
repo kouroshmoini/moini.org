@@ -109,7 +109,7 @@
     control.textContent = link.textContent;
     link.replaceWith(control);
     control.addEventListener('click', () => {
-      opener = document.activeElement?.matches('.corridor-preview-image') ? document.activeElement : control;
+      opener = control;
       status.textContent = '';
       canvas.setAttribute('aria-busy', 'true');
       image.alt = source.alt;

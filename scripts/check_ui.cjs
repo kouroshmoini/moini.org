@@ -267,12 +267,20 @@ async function checkPlanningFigures(page, base) {
       }
       await markers.last().tap();
       await markers.last().locator('.map-stop-thumbnail').waitFor({state:'hidden'});
-      await page.locator('.corridor-stops a').first().click();
-      assert.equal(await page.locator('.corridor-preview').isVisible(),true);
-      await page.locator('.corridor-preview-image').scrollIntoViewIfNeeded();
-      const scroll=await page.evaluate(()=>scrollY);
-      const selectedSrc = await page.locator('.corridor-preview .figure-art img').evaluate(img=>img.src);
-      await page.locator('.corridor-preview-image').click();
+      const pinned = markers.first();
+      await pinned.tap();
+      await page.locator('#implementation').scrollIntoViewIfNeeded();
+      await pinned.scrollIntoViewIfNeeded();
+      assert.equal(await pinned.getAttribute('aria-expanded'), 'true');
+      assert.equal(await pinned.locator('.map-stop-thumbnail').isVisible(), true);
+      assert.equal(await page.locator('.corridor-preview, .chinatown-visuals img').count(), 0);
+      await pinned.press('Escape');
+      assert.equal(await pinned.getAttribute('aria-expanded'), 'false');
+      const enlargeMap = page.locator('.project-map-stage > .image-enlarge');
+      await enlargeMap.scrollIntoViewIfNeeded();
+      const scroll = await page.evaluate(() => scrollY);
+      const selectedSrc = await page.locator('.corridor-film-poster').evaluate(img => img.src);
+      await enlargeMap.click();
       await page.locator('.viewer-canvas[aria-busy="false"]').waitFor();
       assert.equal(await page.locator('#imageViewer').evaluate(e=>e.open),true);
       assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('modal-open')),true);

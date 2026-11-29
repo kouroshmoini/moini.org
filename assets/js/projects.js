@@ -129,123 +129,42 @@
   document.querySelectorAll('[data-project-map]').forEach(root => {
     const stage = root.querySelector('.project-map-stage');
     if (stage?.querySelector('.corridor-film')) setupCorridorFilm(stage);
-    const links = [...root.querySelectorAll('.corridor-stops a, .map-hotspot')];
-    const panel = root.querySelector('.corridor-preview');
-    const figures = new Map([...document.querySelectorAll('.chinatown-visuals figure')].map(figure => [figure.id, figure]));
+    const markers = [...stage.querySelectorAll('.map-hotspot')];
     let selected;
     let hovered;
     let focused;
 
-    function highlight() {
-      const active = hovered || focused || selected;
-      links.forEach(link => link.classList.toggle('is-previewed', link.hash.slice(1) === active));
-      figures.forEach((figure, id) => figure.classList.toggle('is-previewed', id === active));
+    function render() {
+      for (const marker of markers) {
+        marker.classList.toggle('is-previewed', marker === (selected || hovered || focused));
+        marker.setAttribute('aria-expanded', String(marker === selected));
+      }
     }
-
-    function closePreview() {
+    function clear() {
       selected = hovered = focused = null;
-      panel.hidden = true;
-      panel.replaceChildren();
-      links.forEach(control => control.setAttribute('aria-expanded', 'false'));
-      highlight();
+      render();
     }
-
-    document.addEventListener('pointerdown', event => {
-      if (selected && !event.target.closest('.map-hotspot, .corridor-stops a, .corridor-preview, dialog')) closePreview();
-    });
-    root.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
-        if (panel.contains(document.activeElement)) {
-          links.find(link => link.hash.slice(1) === selected)?.focus({preventScroll: true});
-        }
-        closePreview();
-      }
-    });
-
-    links.forEach(link => {
-      const id = link.hash.slice(1);
-      const figure = figures.get(id);
-      if (!figure) return;
-      link.setAttribute('aria-controls', panel.id);
-      link.setAttribute('aria-expanded', 'false');
-      if (link.classList.contains('map-hotspot')) {
-        const thumbnail = figure.querySelector('img').cloneNode();
-        thumbnail.className = 'map-stop-thumbnail';
-        thumbnail.loading = 'eager';
-        thumbnail.alt = '';
-        thumbnail.setAttribute('aria-hidden', 'true');
-        link.append(thumbnail);
-      }
-      link.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch') return;
-        hovered = id;
-        highlight();
+    for (const marker of markers) {
+      marker.setAttribute('role', 'button');
+      marker.setAttribute('aria-controls', marker.querySelector('img').id);
+      marker.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') { hovered = marker; render(); }
       });
-      link.addEventListener('pointerleave', () => { hovered = null; highlight(); });
-      link.addEventListener('focus', () => { focused = id; highlight(); });
-      link.addEventListener('blur', () => { focused = null; highlight(); });
-      link.addEventListener('click', event => {
+      marker.addEventListener('pointerleave', () => { hovered = null; render(); });
+      marker.addEventListener('focus', () => { focused = marker; render(); });
+      marker.addEventListener('blur', () => { focused = null; render(); });
+      marker.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (selected === id) {
-          closePreview();
-          return;
-        }
-        selected = id;
-        links.forEach(control => control.setAttribute('aria-expanded', String(control.hash.slice(1) === selected)));
-        panel.hidden = false;
-        const image = figure.querySelector('img').cloneNode();
-        const caption = document.createElement('div');
-        caption.className = 'corridor-preview-copy';
-        caption.append(...[...figure.querySelector('figcaption').children].map(child => child.cloneNode(true)));
-        const enlarge = document.createElement('button');
-        enlarge.type = 'button'; enlarge.className = 'image-enlarge corridor-preview-image';
-        enlarge.setAttribute('aria-label', 'Enlarge selected intervention');
-        enlarge.textContent = 'Enlarge ↗';
-        const art = document.createElement('div');
-        art.className = 'figure-art';
-        art.append(image, enlarge);
-        enlarge.addEventListener('click', () => {
-          enlarge.focus({preventScroll: true});
-          figure.querySelector('[data-image-viewer]')?.click();
-        });
-        const close = document.createElement('button');
-        close.type = 'button'; close.className = 'text-link'; close.textContent = 'Close detail';
-        close.addEventListener('click', () => { link.focus({preventScroll: true}); closePreview(); });
-        const stops = [...root.querySelectorAll('.corridor-stops a')];
-        const stopIndex = stops.findIndex(stop => stop.hash === link.hash);
-        const controls = document.createElement('nav');
-        controls.className = 'corridor-controls';
-        controls.setAttribute('aria-label', 'Follow the corridor');
-        for (const [offset, label] of [[-1, '← West'], [1, 'East →']]) {
-          const nextStop = stops[stopIndex + offset];
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.textContent = label;
-          button.disabled = !nextStop;
-          if (nextStop) {
-            button.setAttribute('aria-label', label + ': ' + nextStop.querySelector('strong').textContent);
-            button.addEventListener('click', () => {
-              nextStop.click();
-              const title = panel.querySelector('.corridor-preview-copy strong, .corridor-preview-copy h3') || panel;
-              title.tabIndex = -1;
-              title.focus({preventScroll: true});
-            });
-          }
-          controls.append(button);
-        }
-        controls.append(close);
-        caption.append(controls);
-        panel.replaceChildren(art, caption);
-        if (!reduce.matches) panel.animate?.([{opacity: 0}, {opacity: 1}], {duration: 240, easing: 'ease-out'});
-        if (!link.classList.contains('map-hotspot') && panel.getBoundingClientRect().top < 100) {
-          panel.tabIndex = -1;
-          panel.focus({preventScroll: true});
-          panel.scrollIntoView({block: 'nearest', behavior: reduce.matches ? 'instant' : 'smooth'});
-        }
-        highlight();
+        if (selected === marker) clear();
+        else { selected = marker; render(); }
       });
-    });
+      marker.addEventListener('keydown', event => {
+        if (event.key === ' ') { event.preventDefault(); marker.click(); }
+      });
+    }
+    root.addEventListener('keydown', event => { if (event.key === 'Escape') clear(); });
+    render();
   });
   document.querySelectorAll('[data-landuse]').forEach(root=>{
     const buttons=[...root.querySelectorAll('[data-landuse-id]')];

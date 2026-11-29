@@ -20,7 +20,7 @@
     </div>
     <div class="study-notes">{% include study-notes.html id="muskrat-costs" items=study.cost_views %}</div>
   </div>
-  <p class="study-source">The dashed line marks the 2012 sanction estimate on a common $15B scale. <a href="{{ study.inquiry_summary }}">Inquiry, vol. 1, p. 2</a> · <a href="{{ study.inquiry_costs }}">Vol. 2, Figure 2.21</a></p>
+  <p class="study-source">The dashed line marks the 2012 sanction estimate on a common $15B scale. <a href="{{ study.pdf | relative_url }}#page=6">Paper, pp. 6–7, citing the inquiry’s executive summary</a></p>
 </section>
 <div class="muskrat-table-wrap" role="region" aria-label="Cost breakdown, scroll horizontally if needed" tabindex="0">
   <table class="muskrat-table">
@@ -36,4 +36,4 @@
   </table>
 </div>
 <p class="muskrat-meta">Nalcor-led assets include the generating project, Labrador Transmission Assets and Labrador–Island Link. The source shows no separate “Other” amount for the Maritime Link.</p>
-<p class="muskrat-meta"><a href="{{ study.pdf | relative_url }}#page=17">Paper, Appendix B</a> · <a href="{{ study.inquiry_costs }}">Inquiry vol. 2, Figure 2.21, p. 160</a> · <a href="{{ '/assets/data/muskrat-falls-costs.csv' | relative_url }}" download>Download cost data (CSV)</a></p>
+<p class="muskrat-meta"><a href="{{ study.pdf | relative_url }}#page=17">Paper, Appendix B</a> (adapted in the paper from inquiry vol. 2, Figure 2.21) · <a href="{{ '/assets/data/muskrat-falls-costs.csv' | relative_url }}" download>Download cost data (CSV)</a></p>
