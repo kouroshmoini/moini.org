@@ -33,16 +33,6 @@ h1, h2 { line-height: 1.13; }
   color: var(--yellow-ink);
   font-weight: 700;
 }
-.entry-date::before, .page-heading > .eyebrow::before, .about-heading .eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 1.25em;
-  height: .31em;
-  margin-inline-end: .48em;
-  vertical-align: .18em;
-  border-radius: 1em;
-  background: var(--yellow);
-}
 /* Let the street map show in the gutters and the gaps between posts while
    keeping passing dots clear of the introduction and the post summaries. */
 .street-intro, .entry-copy { position: relative; isolation: isolate; }
@@ -122,8 +112,8 @@ h1, h2 { line-height: 1.13; }
 .image-enlarge, .corridor-preview .image-enlarge {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: fit-content; max-width: 100%; min-height: 2.75rem; padding: .35rem .9rem;
-  border: 1px solid var(--border); border-radius: 2rem; background: var(--card);
-  color: var(--text); font: 500 .82rem/1.2 var(--sans); text-decoration: none;
+  border: 1px solid var(--border); border-radius: 2rem; background: var(--yellow);
+  color: var(--yellow-ink); font: 600 .82rem/1.2 var(--sans); text-decoration: none;
   cursor: pointer; margin: .45rem 0 0;
 }
 .image-enlarge:hover { border-color: var(--accent); }
@@ -221,7 +211,17 @@ h1, h2 { line-height: 1.13; }
   color: var(--yellow-ink);
   font-weight: 650;
 }
-.report-contents .copy-section { margin-inline: .65rem; min-height: 2.5rem; padding: 0; }
+.report-contents .copy-section { margin: .35rem .65rem; min-height: 2.5rem; }
+.print-button, .report-contents .copy-section, .ambient-map-toggle {
+  padding-inline: .9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  text-decoration: none;
+}
+.about-actions .print-button, .ambient-map-toggle:hover { color: var(--yellow-ink); }
+:is(.print-button, .copy-section, .ambient-map-toggle):hover { text-decoration: underline; }
 .report-contents .copy-status { display: inline; min-height: 0; }
 .report-content {
   font-size: clamp(1.0625rem, .8rem + .52vw, 1.45rem);
@@ -260,10 +260,7 @@ h1, h2 { line-height: 1.13; }
   grid-row: 2;
   align-self: start;
   margin: 0;
-  padding-inline: .35rem;
-  border-color: transparent;
-  background: transparent;
-  color: var(--accent);
+  padding-inline: .8rem;
 }
 .report-figure .figure-art > .image-enlarge:hover { text-decoration: underline; }
 

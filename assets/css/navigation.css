@@ -5,11 +5,17 @@
   line-height: 1.14;
 }
 .nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--yellow);
-  text-decoration-thickness: .22em;
-  text-underline-offset: .32em;
+  padding: .32em .72em;
+  border-radius: .5rem;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 700;
 }
+.icon-button, .icon-button:hover {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+.icon-button:hover { border-color: var(--yellow-ink); }
 .menu-toggle { display: none; }
 .menu-toggle svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .menu-toggle path { transform-origin: 12px 12px; }
@@ -19,8 +25,8 @@
 .back-top {
   position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 8; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-  border: 1px solid var(--border); border-radius: 50%; background: var(--card);
-  color: var(--text); text-decoration: none; box-shadow: 0 4px 20px #0001;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--yellow);
+  color: var(--yellow-ink); text-decoration: none; box-shadow: 0 4px 20px #0001;
 }
 .related-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 4rem; }
 .related-projects a { display: grid; gap: .8rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; background: var(--card); }

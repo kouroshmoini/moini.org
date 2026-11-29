@@ -34,7 +34,7 @@
   min-height: 44px; padding: .4rem .9rem; border: 1px solid var(--border); border-radius: .4rem;
   color: var(--text); background: var(--card); font: 600 1rem/1.22 var(--sans); cursor: pointer;
 }
-.study-tabs button[aria-selected="true"] { color: var(--solid-ink); background: var(--solid); border-color: var(--solid); }
+.study-tabs button[aria-selected="true"] { color: var(--yellow-ink); background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
 @media (hover: hover) { .study-tabs button:hover { border-color: var(--accent); } }
 .study-columns { display: grid; gap: 1rem; align-items: center; }
 .study-columns > * { min-width: 0; }
@@ -147,7 +147,7 @@
 .pin-seating { left: 44%; top: 65%; }
 .pin-service { left: 75%; top: 59%; }
 .market-plate[data-active] .market-pin { cursor: pointer; }
-.market-plate[data-active="route"] .pin-route, .market-plate[data-active="seating"] .pin-seating, .market-plate[data-active="service"] .pin-service { color: #241c10; background: #ffd785; outline: 2px solid #332e25; }
+.market-plate[data-active="route"] .pin-route, .market-plate[data-active="seating"] .pin-seating, .market-plate[data-active="service"] .pin-service { color: var(--yellow-ink); background: var(--yellow); outline: 2px solid #332e25; }
 @media (min-width: 55rem) {
   .study-columns { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.35rem, 3vw, 3.5rem); }
   .study-plate .network-key { flex-direction: column; gap: .7rem; }
