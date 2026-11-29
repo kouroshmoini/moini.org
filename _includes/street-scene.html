@@ -1,7 +1,22 @@
-<svg class="street-scene" viewBox="0 0 720 360" role="img" aria-label="An illustrated Montréal street with pedestrians passing shop windows and cars travelling in both directions. Night view lights the windows, lamps and headlights.">
+<svg class="street-scene" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="A Montréal block with brick shops, balconies and trees. People walk past a bench as cars pass in both directions. The sky moves from daylight through dusk and night to dawn, lighting the windows and street lamps.">
   <defs>
-    <linearGradient id="elevation-light" x1="0" y1="0" x2=".35" y2="1">
-      <stop stop-color="#fdfbf4" stop-opacity=".04"/><stop offset="1" stop-color="#fffaf1" stop-opacity=".86"/>
+    <linearGradient id="morning-sky" x2="0" y2="1">
+      <stop stop-color="#72b7d3"/><stop offset=".66" stop-color="#c6e5dc"/><stop offset="1" stop-color="#f6deaf"/>
+    </linearGradient>
+    <linearGradient id="sunset-sky" x2=".18" y2="1">
+      <stop stop-color="#777ca9"/><stop offset=".52" stop-color="#dda3a4"/><stop offset="1" stop-color="#ffc982"/>
+    </linearGradient>
+    <linearGradient id="evening-sky" x2="0" y2="1">
+      <stop stop-color="#1e324f"/><stop offset=".64" stop-color="#455982"/><stop offset="1" stop-color="#7c829f"/>
+    </linearGradient>
+    <linearGradient id="blue-hour" x2="0" y2="1">
+      <stop offset=".14" stop-color="#263345" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#29334f" stop-opacity=".48"/>
+      <stop offset=".74" stop-color="#222f46" stop-opacity=".71"/>
+      <stop offset="1" stop-color="#233446" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="evening-sun" x2=".8" y2=".5">
+      <stop stop-color="#ffbb74" stop-opacity=".34"/><stop offset="1" stop-color="#af647a" stop-opacity=".14"/>
     </linearGradient>
     <linearGradient id="ground-tone" x2="0" y2="1">
       <stop stop-color="#536160" stop-opacity=".15"/><stop offset="1" stop-color="#eff0e8" stop-opacity=".12"/>
@@ -20,17 +35,23 @@
     <g id="sash">
       <path d="M-1-2h18v34H-1Z" fill="#6f6d63"/>
       <path d="M.4-.6h15.2v31H.4Z" fill="url(#window-glass)"/>
-      <rect class="room-light" x="1" width="14" height="29"/>
       <path d="M0 0h16v2H1.8v27H0Z" fill="#303b3a" opacity=".33"/>
       <path d="M8 .5V30M.5 12.6h15" stroke="#d1cec0" fill="none" stroke-width=".85"/>
       <path d="M-2.8 31h21.6v2H-2.8Z" fill="#c3bdad"/><path d="M-1.5 33.1h20l-1.5 1.8H0Z" fill="#625d51" opacity=".28"/>
+    </g>
+    <!-- The four panes leave the sash and its centre rail in silhouette after dark. -->
+    <path id="lit-sash" d="M1 2h6.5v10H1Zm7.5 0h6.8v10H8.5ZM1 13.1h6.5v16H1Zm7.5 0h6.8v16H8.5Z"/>
+    <g id="window-box">
+      <path d="m0 0 16 .2-1 3.5H1Z" fill="#9a5944"/>
+      <path d="M1 0q-1-4 2-3 2-2 4 1 1-5 3-4 3-1 3 3l3-.6-.5 3Z" fill="#46765a"/>
+      <path d="m2-2 1-2 2 .5-.7 2ZM10-3l1.5-2 1.7 1.2-.6 1.4Z" fill="#e99b70"/>
     </g>
     <g id="sash-pair"><use href="#sash"/><use href="#sash" x="20"/></g>
     <g id="stone-lintel"><path d="M-3-6h21v5H-3Z" fill="#c5bdaa"/><path d="M-2-1h20" stroke="#777367" stroke-width="1"/></g>
     <g id="book-display">
       <path d="M0 0h28v1H0Z" fill="#696f66"/>
-      <path d="M2-5h2v5H2Zm3.4-1.5h2V0h-2Zm3 .7h3V0h-3Zm6-.3h2v6h-2Z" fill="#8f8574"/>
-      <path d="m11-4.8 1.6-.45L14 0h-2Zm9.4 4.2h5v.7h-5Z" fill="#687a77"/>
+      <path d="M2-5h2v5H2Zm3.4-1.5h2V0h-2Zm3 .7h3V0h-3Zm6-.3h2v6h-2Z" fill="#a55b45"/>
+      <path d="m11-4.8 1.6-.45L14 0h-2Zm9.4 4.2h5v.7h-5Z" fill="#427e84"/>
     </g>
     <g id="door">
       <rect width="21" height="40" fill="#4a504b"/><rect x="2.3" y="2" width="16.4" height="24" fill="url(#window-glass)"/>
@@ -47,10 +68,10 @@
       <path d="m4 10 4 3 2-3m28 0 3 3 2-3" fill="none" stroke="#65685b" stroke-width=".9"/>
     </g>
     <g id="bay">
-      <path d="m-4 2 8-5h39l7 5v61l-6 4H3l-7-4Z" fill="#bbb3a1"/>
-      <path d="M4 0h38v62H4Z" fill="#cdc5b3"/>
+      <path d="m-4 2 8-5h39l7 5v61l-6 4H3l-7-4Z" fill="#bcaa89"/>
+      <path d="M4 0h38v62H4Z" fill="#dfceb0"/>
       <use href="#sash-pair" x="5" y="4"/>
-      <path d="m-2 4 4-2v32l-4 2Zm46-2 4 2v31l-4-1Z" fill="#77827d"/>
+      <path d="m-2 4 4-2v32l-4 2Zm46-2 4 2v31l-4-1Z" fill="#779799"/>
       <path d="m-4 38 7-2h40l7 2m-54 4 7-2h40l7 2" fill="none" stroke="#888678" stroke-width=".9"/>
       <path d="M7 44h31v14H7Z" fill="none" stroke="#a49e8e"/>
       <path d="m-4 2 8-5h39l7 5v61l-6 4H3l-7-4Z" fill="url(#bay-light)"/>
@@ -134,7 +155,6 @@
     </g>
     <g id="street-hatch">
       <ellipse cy="1" rx="31" ry="2.1" fill="#273a34" opacity=".2"/>
-      <use href="#street-car-light"/>
       <path d="M-31-7l.8-10 4.6-8.5q1.4-2 5.6-2.15L2-28q6 0 10.6 4.4l7.7 7 8 2.2q3.6 1.1 3.4 5.6L31-5h-6q-.8-6.3-6-6.3T12.8-5h-24.5q-1-6.3-6.3-6.3T-24.3-5l-6.5-.65Z" fill="currentColor" stroke="#3c504b" stroke-width=".75"/>
       <path d="m-24-17 3.2-8 9.5-.25-.9 8.2Zm15 0 .9-8.25 10.2.1 1 8.4Zm14.7.15-1-8q3.4.35 7 3.9l4.55 4.5Z" fill="#455e60"/>
       <path d="m-23-15 46 1.25M4-14l-.1 7m-14-7-.7 6.6" fill="none" stroke="#384b45" opacity=".45" stroke-width=".8"/>
@@ -143,7 +163,6 @@
     </g>
     <g id="street-sedan">
       <ellipse cy="1.1" rx="33" ry="2.1" fill="#263732" opacity=".23"/>
-      <use href="#street-car-light"/>
       <path d="m-34-9 1.4-6.15L-23-17q5-2.6 10.35-6.1 3.5-2 10.5-2.1 9.5-.1 15 4.1l8 5.25 9 2q3.7 1.1 3.8 4.35l-.75 4-7.6.9Q24-11 19-11t-6.2 6.4h-24.4Q-12.8-11-18-11t-6.2 6.3l-8.15-1Z" fill="currentColor" stroke="#514944" stroke-width=".75"/>
       <path d="M-18.5-16.95q7.7-6.6 16.8-6.3l-.85 6.5Zm19.3.2.9-6.45q5.4.3 9.8 3.4l5.4 3.5Z" fill="#475d60"/>
       <path d="M-29-14.8q18 1.4 29 .9l22.7-.55M-.9-14l-.8 7" fill="none" stroke="#684f43" opacity=".55" stroke-width=".8"/>
@@ -151,8 +170,20 @@
       <use href="#street-wheels"/>
     </g>
   </defs>
-  <rect class="street-sky" width="720" height="360"/>
-  <rect class="street-haze" width="720" height="162" fill="url(#elevation-light)"/>
+  <rect class="street-sky" width="720" height="190" fill="url(#morning-sky)"/>
+  <g class="street-daylight">
+    <circle cx="94" cy="51" r="13" fill="#ffebbe"/>
+    <path d="M140 48q15-1 20-4 8 .8 22 1M467 65q21-1 30-5 9 1 24 1" fill="none" stroke="#f2f5df" stroke-width="2.4" opacity=".62" stroke-linecap="round"/>
+  </g>
+  <rect class="street-sunset" width="720" height="190" fill="url(#sunset-sky)"/>
+  <g class="street-night">
+    <rect width="720" height="190" fill="url(#evening-sky)"/>
+    <g fill="#f8e4ba">
+      <path d="M569 31a9.2 9.2 0 1 0 11 12 10 10 0 0 1-11-12Z"/>
+      <circle cx="87" cy="40" r=".95"/><circle cx="145" cy="65" r=".8"/><circle cx="268" cy="37" r="1.1"/>
+      <circle cx="370" cy="61" r=".85"/><circle cx="441" cy="29" r=".9"/><circle cx="628" cy="68" r=".95"/>
+    </g>
+  </g>
   <g class="distant-roofs">
     <path d="M0 150q42-7 71-8t65-7q29-6 50-5t47-2q31-4 61-3t64-8q37-9 65-8t50-5q36-7 71-5t58-4q35-9 64-9t54-2v101H0Z" opacity=".25"/>
     <path d="M0 183v-33h42v-9h10v8h40v-17h57v8h40v-13h15v-8h3v8h23v12h59v-14h23v-10h8v10h18v12h39v-13h12v-19h5v18h22v17h33v-15h41v7h29v-26h32v17h23v-6h28v5h41v-18h13v9h26v18h28v-9h47v66Z" opacity=".46"/>
@@ -160,64 +191,68 @@
 
   <!-- Six adjoining lots, drawn as a continuous street elevation. -->
   <g class="frontage">
-    <path d="M0 123h96v156H0Z" fill="#ae998b"/><path d="M0 123h96v156H0Z" fill="url(#street-brick)"/>
-    <path d="M0 122h98v3H0Zm0 6h96v2H0Z" fill="#807b70"/>
-    <use href="#sash-pair" x="5" y="149"/><use href="#sash-pair" x="53" y="149" class="warm-room"/>
-    <use href="#sash-pair" x="5" y="195" class="warm-room"/><use href="#sash-pair" x="53" y="195"/>
+    <path d="M0 123h96v156H0Z" fill="#b76852"/><path d="M0 123h96v156H0Z" fill="url(#street-brick)"/>
+    <path d="M0 122h98v3H0Zm0 6h96v2H0Z" fill="#826756"/>
+    <use href="#sash-pair" x="5" y="149"/><use href="#sash-pair" x="53" y="149"/>
+    <use href="#sash-pair" x="5" y="195"/><use href="#sash-pair" x="53" y="195"/>
     <use href="#balcony" x="-1" y="221"/><use href="#balcony" x="47" y="221"/>
-    <path d="M0 237h96v42H0Z" fill="#a9a494"/><path d="M0 238h96v2H0Z" fill="#828071"/>
+    <path d="M0 237h96v42H0Z" fill="#598678"/><path d="M0 238h96v2H0Z" fill="#365e53"/>
     <use href="#display-window" x="2" y="243"/><use href="#display-window" x="40" y="243"/><use href="#door" x="76" y="239"/>
 
-    <path d="M96 116h118v163H96Z" fill="#c9c3b4"/><path d="M96 116h118v163H96Z" fill="url(#cut-stone)"/>
-    <path d="m95 117 8-25 96-1 16 26Z" fill="#787d78"/><path d="m101 109 100-1m-98-7 94-.7" stroke="#949892" stroke-width=".7"/>
+    <path d="M96 116h118v163H96Z" fill="#ddcba9"/><path d="M96 116h118v163H96Z" fill="url(#cut-stone)"/>
+    <path d="m95 117 8-25 96-1 16 26Z" fill="#667e88"/><path d="m101 109 100-1m-98-7 94-.7" stroke="#a9b7b3" stroke-width=".7"/>
     <use href="#dormer" x="119" y="95"/><use href="#dormer" x="172" y="95"/>
     <path d="M94 116h122v3H94Z" fill="#dad4c5"/><path d="M96 119h118v3H96Z" fill="#8d8c80"/>
-    <use href="#bay" x="106" y="139"/><use href="#bay" x="160" y="139" class="warm-room"/>
+    <use href="#bay" x="106" y="139"/><use href="#bay" x="160" y="139"/>
     <use href="#sash-pair" x="111" y="204"/><use href="#sash-pair" x="165" y="204"/>
-    <path d="M96 243h118v36H96Z" fill="#aaa798"/><use href="#display-window" x="101" y="245"/><use href="#display-window" x="142" y="245"/><use href="#door" x="186" y="239"/>
-    <path d="M98 239h114v2.5H98Z" fill="#89897e"/>
+    <path d="M96 243h118v36H96Z" fill="#9a8069"/><use href="#display-window" x="101" y="245"/><use href="#display-window" x="142" y="245"/><use href="#door" x="186" y="239"/>
+    <path d="M98 239h114v2.5H98Z" fill="#745e50"/>
 
-    <path d="M214 132h87v147h-87Z" fill="#a28d7c"/><path d="M214 132h87v147h-87Z" fill="url(#street-brick)"/>
+    <path d="M214 132h87v147h-87Z" fill="#c79059"/><path d="M214 132h87v147h-87Z" fill="url(#street-brick)"/>
     <path d="M213 128h89v5h-89Z" fill="#8a887b"/><path d="M217 135h82v3h-82Z" fill="#aa9c86"/>
     <use href="#stone-lintel" x="226" y="151"/><use href="#sash" x="226" y="151"/>
-    <use href="#stone-lintel" x="267" y="151"/><use href="#sash" x="267" y="151" class="warm-room"/>
-    <use href="#sash" x="226" y="199" class="warm-room"/><use href="#sash" x="267" y="199"/>
-    <path d="M215 234h85v45h-85Z" fill="#62716a"/><use href="#display-window" x="219" y="244"/><use href="#door" x="270" y="239"/>
-    <path d="M213 235h90v3h-90Z" fill="#839086"/><path d="M258 245h8v26h-8Z" fill="url(#window-glass)"/>
+    <use href="#stone-lintel" x="267" y="151"/><use href="#sash" x="267" y="151"/>
+    <use href="#sash" x="226" y="199"/><use href="#sash" x="267" y="199"/>
+    <path d="M215 234h85v45h-85Z" fill="#38796b"/><use href="#display-window" x="219" y="244"/><use href="#door" x="270" y="239"/>
+    <path d="M213 235h90v3h-90Z" fill="#579889"/><path d="M258 245h8v26h-8Z" fill="url(#window-glass)"/>
 
-    <path d="M301 103h148v176H301Z" fill="#b1aaa0"/><path d="M301 103h148v176H301Z" fill="url(#street-brick)"/>
-    <path d="M302 104v-7h40v-4h65v4h41v7" fill="#ada697"/><path d="M300 97h42v-4h65v4h43" fill="none" stroke="#73776f" stroke-width="1.6"/>
+    <path d="M301 103h148v176H301Z" fill="#c68777"/><path d="M301 103h148v176H301Z" fill="url(#street-brick)"/>
+    <path d="M302 104v-7h40v-4h65v4h41v7" fill="#b58a75"/><path d="M300 97h42v-4h65v4h43" fill="none" stroke="#73776f" stroke-width="1.6"/>
     <path d="M301 106h148v4H301Z" fill="#cfcbbe"/>
-    <use href="#sash-pair" x="313" y="126"/><use href="#sash-pair" x="358" y="126"/><use href="#sash-pair" x="402" y="126" class="warm-room"/>
-    <use href="#sash-pair" x="313" y="177" class="warm-room"/><use href="#sash-pair" x="358" y="177"/><use href="#sash-pair" x="402" y="177"/>
+    <use href="#sash-pair" x="313" y="126"/><use href="#sash-pair" x="358" y="126"/><use href="#sash-pair" x="402" y="126"/>
+    <use href="#sash-pair" x="313" y="177"/><use href="#sash-pair" x="358" y="177"/><use href="#sash-pair" x="402" y="177"/>
     <path d="M303 218h144v2H303Z" fill="#cfcbbe"/>
-    <path d="M302 229h146v50H302Z" fill="#868c83"/>
+    <path d="M302 229h146v50H302Z" fill="#55848c"/>
     <g fill="url(#window-glass)"><path d="M308 276v-29a13 13 0 0 1 26 0v29Zm36 0v-29a13 13 0 0 1 26 0v29Zm36 0v-29a13 13 0 0 1 26 0v29Z"/></g>
     <path d="M308 249h26m10 0h26m10 0h26m-85-14v40m36-40v40m36-40v40" fill="none" stroke="#848a80" stroke-width="1.3"/>
     <use href="#door" x="419" y="239"/>
-    <path d="M300 226h151v4H300Z" fill="#c9c5b6"/><path d="M302 230h146v2H302Z" fill="#686f66"/>
+    <path d="M300 226h151v4H300Z" fill="#c9c5b6"/><path d="M302 230h146v2H302Z" fill="#385e69"/>
 
-    <path d="M449 150h109v129H449Z" fill="#c3b29f"/><path d="M449 150h109v129H449Z" fill="url(#cut-stone)"/>
+    <path d="M449 150h109v129H449Z" fill="#e0bd88"/><path d="M449 150h109v129H449Z" fill="url(#cut-stone)"/>
     <path d="M448 148h111v3H448Z" fill="#7c8077"/><path d="M451 153h105v2H451Z" fill="#ddd4c2"/>
-    <use href="#sash-pair" x="458" y="175"/><use href="#sash-pair" x="512" y="175" class="warm-room"/>
-    <path d="M449 222h109v57H449Z" fill="#b9b3a4"/>
-    <path d="M453 233h100l4 6H450Z" fill="#777e70"/><path d="M450 239h107v2H450Z" fill="#5e685d"/>
+    <use href="#sash-pair" x="458" y="175"/><use href="#sash-pair" x="512" y="175"/>
+    <path d="M449 222h109v57H449Z" fill="#a48260"/>
+    <path d="M453 233h100l4 6H450Z" fill="#bd6450"/><path d="M450 239h107v2H450Z" fill="#8d4a40"/>
     <use href="#display-window" x="453" y="245"/><use href="#display-window" x="491" y="245"/><use href="#door" x="533" y="240"/>
 
-    <path d="M558 117h162v162H558Z" fill="#ad9a8c"/><path d="M558 117h162v162H558Z" fill="url(#street-brick)"/>
+    <path d="M558 117h162v162H558Z" fill="#aa6859"/><path d="M558 117h162v162H558Z" fill="url(#street-brick)"/>
     <path d="M558 116h162v4H558Z" fill="#827e71"/><path d="M560 123h160v2H560Z" fill="#c6baaa"/>
-    <use href="#bay" x="567" y="144"/><use href="#sash-pair" x="624" y="146" class="warm-room"/><use href="#bay" x="675" y="144"/>
-    <use href="#sash-pair" x="572" y="209" class="warm-room"/><use href="#sash-pair" x="624" y="202"/><use href="#sash-pair" x="680" y="209"/>
+    <use href="#bay" x="567" y="144"/><use href="#sash-pair" x="624" y="146"/><use href="#bay" x="675" y="144"/>
+    <use href="#sash-pair" x="572" y="209"/><use href="#sash-pair" x="624" y="202"/><use href="#sash-pair" x="680" y="209"/>
     <use href="#balcony" x="618" y="226"/>
-    <path d="M559 249h161v30H559Z" fill="#bcb8ab"/><use href="#display-window" x="566" y="246"/><use href="#door" x="619" y="239"/><use href="#display-window" x="664" y="246"/>
-    <g opacity=".84">
+    <path d="M559 249h161v30H559Z" fill="#78929a"/><use href="#display-window" x="566" y="246"/><use href="#door" x="619" y="239"/><use href="#display-window" x="664" y="246"/>
+    <use href="#window-box" x="8" y="180"/><use href="#window-box" x="76" y="226"/>
+    <use href="#window-box" x="360" y="208"/><use href="#window-box" x="404" y="208"/>
+    <use href="#window-box" x="629" y="232"/>
+    <path d="m463 233-3.5 6h6.3l2.4-6Zm17 0-2.4 6h6.3l1.3-6Zm17 0-1 6h6.3l.1-6Zm17 0 .2 6h6.3l-1.2-6Zm17 0 1.5 6h6.3l-2.4-6Z" fill="#f5c48c"/>
+    <g opacity=".94">
       <use href="#book-display" x="5" y="272"/><use href="#book-display" x="43" y="271"/>
       <path d="m107 263 4-1.7 1 7.7h-5Zm9-2 5 .7-.65 7.4h-5Z" fill="#c3b8a1"/>
       <path d="M222 266h26v1h-26Zm2 2h1v5h-1Zm20 0h1v5h-1Z" fill="#6c756c"/>
-      <path d="M229 265q-.5-2.6 2-3t3.3 3Zm7.6-.1q.2-3.1 2.8-3.1 2.1 0 2.7 3.1Z" fill="#b7a287"/>
+      <path d="M229 265q-.5-2.6 2-3t3.3 3Zm7.6-.1q.2-3.1 2.8-3.1 2.1 0 2.7 3.1Z" fill="#d6a263"/>
       <path d="M309 268h23m14 0h24m11 0h23" stroke="#63736c" stroke-width="1"/>
       <path d="M315 267v-5m3 5v-6m35 6v-5m2 5v-4m41 4v-5" stroke="#979281" stroke-width="2.6"/>
-      <path d="M459 268h6l-.9 4h-4Zm8-2.2h5l-.8 3.7h-3.5Z" fill="#978d78"/>
+      <path d="M459 268h6l-.9 4h-4Zm8-2.2h5l-.8 3.7h-3.5Z" fill="#bd6c47"/>
       <use href="#book-display" x="669" y="272"/>
     </g>
     <path d="M96 124v154m118-146v146m87-145v145m148-128v128m109-129v129" fill="none" stroke="#514f46" stroke-width="2.3" opacity=".24"/>
@@ -229,19 +264,57 @@
   <path d="M0 298.5h720" stroke="#c4c4b8" stroke-width="2.2"/><path d="M0 300h720" stroke="#666e69" stroke-width="1"/>
   <g fill="#e2e0d4" opacity=".72" transform="translate(485 303) skewX(-20)">{% for stripe in (0..5) %}<rect y="{{ stripe | times: 10 }}" width="45" height="4"/>{% endfor %}</g>
   <path d="M0 335h461m69 0h190" stroke="#d7cda7" stroke-width="1.4" opacity=".68" stroke-dasharray="31 27"/>
-  <g class="day-cast" fill="#5a6257">
+  <!-- One translucent wash grades the masonry, sidewalk and road together. -->
+  <rect class="street-sunset" width="720" height="360" fill="url(#evening-sun)"/>
+  <rect class="street-night" width="720" height="360" fill="url(#blue-hour)"/>
+  <g class="street-lights">
+    <g fill="#f3c37e">
+      <use href="#lit-sash" x="53" y="149"/><use href="#lit-sash" x="25" y="195" opacity=".7"/>
+      <use href="#lit-sash" x="165" y="143"/><use href="#lit-sash" x="185" y="143" opacity=".72"/>
+      <use href="#lit-sash" x="267" y="151"/><use href="#lit-sash" x="358" y="177"/>
+      <use href="#lit-sash" x="422" y="126" opacity=".7"/><use href="#lit-sash" x="532" y="175"/>
+      <use href="#lit-sash" x="624" y="146"/><use href="#lit-sash" x="644" y="146" opacity=".75"/>
+      <use href="#lit-sash" x="592" y="209"/>
+    </g>
+    <g fill="#ffcb81" opacity=".71">
+      <path d="M4 245h32v5H4Zm38 0h32v5H42Zm179 1h32v5h-32Zm234 1h32v5h-32Zm38 0h32v5h-32Z"/>
+      <path d="M309 247a12 12 0 0 1 11-12v12Zm13 0v-12a12 12 0 0 1 11 12Zm23 0a12 12 0 0 1 11-12v12Zm13 0v-12a12 12 0 0 1 11 12Z"/>
+    </g>
+    <g fill="url(#lamp-spill)" opacity=".48"><ellipse cx="191" cy="290" rx="43" ry="8"/><ellipse cx="500" cy="290" rx="43" ry="8"/></g>
+  </g>
+  <g class="day-cast" fill="#495748">
     <path d="m51 284 46-7 9 .2-49 8Zm254 1 56-6 5 1-56 6Zm297 0 36-5 5 .6-38 5.5Z"/>
+  </g>
+  <g class="street-foreground">
+  <!-- A bicycle leans against the shopfront, behind the sidewalk traffic. -->
+  <g transform="translate(112 280)" fill="none" stroke-linejoin="round">
+    <g stroke="#415153" stroke-width="1"><circle cx="-7" cy="-4.9" r="4.8"/><circle cx="7" cy="-4.9" r="4.8"/></g>
+    <path d="m-7-5 4.5-7L1-5h-8Zm4.5-7 7 .5L1-5m6 0L4-14h2.5" stroke="#b95d41" stroke-width="1.2"/>
+    <path d="m-3.1-12.5-.7-1.5m-2-.1h4" stroke="#3d5050" stroke-width="1.2"/>
   </g>
   {% include street-walker.html person=1 placement="translate(0 284) scale(.88)" %}
   <use href="#street-crown" transform="translate(52 285)"/>
   <use href="#street-crown" transform="translate(307 285) scale(-.83 .94)"/>
   <use href="#street-crown" transform="translate(603 284) scale(.78 .85)"/>
   {% for lamp in (0..1) %}{% assign lx = lamp | times: 309 | plus: 173 %}
-  <g transform="translate({{ lx }} 286)"><ellipse rx="5" ry="1.25" fill="#39483e" opacity=".22"/><path d="M0 0v-83q0-12 16-12" fill="none" stroke="#45544b" stroke-width="2"/><circle class="street-glow" cx="18" cy="-91" r="28" fill="url(#lamp-spill)"/><path d="M12-95h12l-2 3.6h-8Z" fill="var(--lamp)" stroke="#566057" stroke-width=".85"/></g>
+  <g transform="translate({{ lx }} 286)"><ellipse rx="5" ry="1.25" fill="#39483e" opacity=".22"/><path d="M0 0v-83q0-12 16-12" fill="none" stroke="#45544b" stroke-width="2"/><path d="M12-95h12l-2 3.6h-8Z" fill="var(--lamp)" stroke="#566057" stroke-width=".85"/></g>
   {% endfor %}
   <g transform="translate(332 270)"><ellipse cx="18" cy="13" rx="20" ry="1.7" fill="#465a44" opacity=".18"/><path d="M5 12V-7m26 19V-7" stroke="#49584e" stroke-width="2.6"/><path d="M2-8h32v3H2Zm0 4h32v2H2ZM0 0h36v3H0Z" fill="#ab855c" stroke="#726045" stroke-width=".85"/></g>
+  <!-- A reader on the bench gives the passing figures a still point of reference. -->
+  <g transform="translate(346 271) scale(.93)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m1-2 7 .9 1.8 11.4m-6-11 6.9 2.1-.6 10.4" fill="none" stroke="#394b56" stroke-width="2.8"/>
+    <path d="m10 10.7 3.1.2m-2.2 2 2.8.2" stroke="#463f36" stroke-width="1.65"/>
+    <path d="M-2.4-12.5q2-2.3 4.4-.7L5-5.5l-.7 5.3-6.7-.9Z" fill="#c78243"/>
+    <path d="m.2-13.3.8-3.5 2.3.7-.4 3.6Z" fill="#b77e63"/>
+    <path d="M-.7-17.1q-.8-3.5 2.7-3.4 2.3.4 2.4 2.4l.8 1.3-.8.3q0 2-1.7 2Z" fill="#bd896a"/>
+    <path d="M-.8-16.7q-1.1-4.6 2.6-4.6 2.5.1 3 2.3l-2.5-.3-1.3 2Z" fill="#49453f"/>
+    <path d="m5.6-9.7 3.6.9 2.7-1.5-.8 4-2.4 1.2-3.1-1Z" fill="#f4dfae"/>
+    <path d="m.2-11 2.6 5.1 3.5-2" fill="none" stroke="#c18e6f" stroke-width="1.7"/>
+  </g>
   {% include street-walker.html person=3 placement="translate(0 289) scale(.96)" %}
   {% include street-walker.html person=2 placement="translate(0 294) scale(-1 1)" %}
-  <g class="street-traveller street-car-far"><use href="#street-hatch" transform="translate(0 325) scale(-.86 .86)"/></g>
-  <g class="street-traveller street-car-near"><use href="#street-sedan" transform="translate(0 353) scale(1.02)"/></g>
+  </g>
+  <g class="street-lights" fill="url(#lamp-spill)"><circle cx="191" cy="194" r="25"/><circle cx="500" cy="194" r="25"/></g>
+  <g class="street-traveller street-car-far"><g transform="translate(0 325) scale(-.86 .86)"><use href="#street-hatch"/><g class="street-lights"><use href="#street-car-light"/><path d="m-30-12 2.4.1" stroke="#ff795a" stroke-width="1.8"/></g></g></g>
+  <g class="street-traveller street-car-near"><g transform="translate(0 353) scale(1.02)"><use href="#street-sedan"/><g class="street-lights"><use href="#street-car-light"/><path d="m-30-12 2.4.1" stroke="#ff795a" stroke-width="1.8"/></g></g></g>
 </svg>

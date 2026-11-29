@@ -1,24 +1,24 @@
 /* Design system: colours, type, spacing, layout and shared components. */
 @font-face {
-  font-family: "Nunito";
-  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 200 1000;
+  font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-family: "Young Serif";
+  src: url("../fonts/young-serif-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
 }
 :root {
   color-scheme: light;
   --bg:#f5f7f2; --panel:#e9eee5; --card:#fff; --text:#18372d;
   --muted:#52665b; --accent:#2d6a50; --solid:#234e3e; --solid-ink:#fff; --border:#cfdacf;
-  --sans: "Nunito", system-ui, sans-serif;
-  --display: "Bricolage Grotesque", var(--sans);
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --display: "Young Serif", Georgia, serif;
   --mono: var(--sans);
   --report-width: clamp(46rem, 19rem + 49vw, 83rem);
   --page:84rem; --reading:76ch; --radius:.8rem; --section:clamp(3.5rem,7vw,6.5rem);

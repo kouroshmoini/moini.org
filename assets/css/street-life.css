@@ -1,193 +1,207 @@
-/* The street is 720 SVG units wide. Routes start and end beyond its edges. */
+/* All distances use the illustration’s 720 × 360 coordinate system. */
+.street-scene {
+  --cycle: 36s;
+  --sky-offset: -2s;
+  --walk: #cfbb9d;
+  --road: #838c8c;
+  --lamp: #f7d99c;
+  --leaf-mid: #618862;
+  --leaf-lit: #93ae6d;
+  --leaf-shade: #3c6755;
+}
+.glass-top { stop-color: #577e89; }
+.glass-bottom { stop-color: #a6c9be; }
+.tree-timber { color: #685f50; fill: currentColor; }
+.distant-roofs { fill: #517d83; }
+.day-cast { opacity: .22; }
+.street-sunset, .street-night, .street-lights { opacity: 0; }
+
+.street-playback {
+  position: absolute; top: .65rem; right: .65rem; z-index: 1;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  padding: 0; border: 1px solid #ffffff9c; border-radius: 50%;
+  background: #203f3aed; color: #fff9ed;
+}
+.street-playback svg { width: 1.05rem; height: 1.05rem; }
+.street-playback:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 6px #244b41; }
+.street-playback .play-glyph, .background-motion-paused .street-playback .pause-glyph { display: none; }
+.background-motion-paused .street-playback .play-glyph { display: block; }
+@media (prefers-reduced-motion: reduce) { .street-playback { display: none; } }
+
 .street-traveller {
   --start: -90px;
   --end: 810px;
   transform: translateX(var(--rest));
 }
-.street-car-far, .walker-2 {
-  --start: 810px;
-  --end: -90px;
-}
-.street-car-far {
-  color: #7d8984;
-  --rest: 540px;
-  --trip: 18s;
-  --offset: -5.4s;
-}
-.street-car-near {
-  color: #958980;
-  --rest: 164px;
-  --trip: 16s;
-  --offset: -4.4s;
-}
-/* One stride moves 14.67 local units. Match cadence to route speed and figure scale. */
+.street-car-far, .walker-2 { --start: 810px; --end: -90px; }
+.street-car-far { color: #52888a; --rest: 575px; --trip: 15.4s; --offset: -4s; }
+.street-car-near { color: #b4664c; --rest: 148px; --trip: 13.6s; --offset: -3.6s; }
+
+/* A full stride covers 20.4 local units. Its duration follows the street speed and each figure’s scale. */
 .walker-1 {
-  --coat: #9d927e;
-  --skin: #ae7d61;
-  --rest: 110px;
-  --trip: 67s;
-  --offset: -16s;
-  --stride: .961s;
-  --phase: -.22s;
+  --coat: #b86a3c; --coat-shadow: #925536; --skin: #b68164; --trouser: #3e5861;
+  --rest: 120px; --trip: 56s; --offset: -13s; --stride: 1.117s; --phase: -.24s;
 }
 .walker-2 {
-  --coat: #756b69;
-  --skin: #d3a07b;
-  --rest: 374px;
-  --trip: 59s;
-  --offset: -27s;
-  --stride: .962s;
-  --phase: -.57s;
+  --coat: #946082; --coat-shadow: #764d68; --skin: #d19c74; --trouser: #4b4955;
+  --rest: 524px; --trip: 46s; --offset: -14.6s; --stride: 1.043s; --phase: -.67s;
 }
 .walker-3 {
-  --coat: #606d70;
-  --skin: #ad7a60;
-  --rest: 612px;
-  --trip: 76s;
-  --offset: -59s;
-  --stride: 1.189s;
-  --phase: -.88s;
+  --coat: #337472; --coat-shadow: #315d60; --skin: #bd8965; --trouser: #565049;
+  --rest: 362px; --trip: 58s; --offset: -29.3s; --stride: 1.262s; --phase: -.93s;
 }
-.street-exhibit .street-scene {
-  --sky: #c2cccd;
-  --walk: #c5c3b6;
-  --road: #9a9e99;
-  --lamp: #dedfd1;
-  --glass-top: #7d8d8e;
-  --glass-bottom: #abb5b0;
-  --leaf-mid: #858e78;
-  --leaf-lit: #a0a68d;
-  --leaf-shade: #667360;
-  --room-opacity: 0;
-}
-.distant-roofs { fill: #8f9c97; }
-.glass-top { stop-color: var(--glass-top); }
-.glass-bottom { stop-color: var(--glass-bottom); }
-.room-light { fill: #efd6a6; opacity: var(--room-opacity); }
-.tree-timber { fill: currentColor; color: #65695e; }
-.day-cast { opacity: .18; }
-.street-exhibit .street-switch:checked ~ .street-scene {
-  --sky: #414e58;
-  --walk: #9c9d93;
-  --road: #687271;
-  --lamp: #e8dabc;
-  --glass-top: #647174;
-  --glass-bottom: #73807d;
-  --leaf-mid: #49594e;
-  --leaf-lit: #5f6d5e;
-  --leaf-shade: #3c4a40;
-}
-.street-switch:checked ~ .street-scene .warm-room { --room-opacity: .84; }
-.street-switch:checked ~ .street-scene .frontage { filter: brightness(.77); }
-.street-switch:checked ~ .street-scene .street-haze { opacity: .08; }
-.street-switch:checked ~ .street-scene .day-cast { opacity: 0; }
-.street-switch:checked ~ .street-scene .street-glow { opacity: .48; }
-.street-headlight-beam { opacity: 0; }
-.street-switch:checked ~ .street-scene .street-headlight-beam { opacity: .64; }
-.far-leg { color: #565a55; --limb-phase: calc(var(--phase) - var(--stride) / 2); }
-.near-leg { color: #384442; --limb-phase: var(--phase); }
-.walker-thigh { transform: rotate(-18deg); }
-.walker-shin { transform: rotate(27deg); }
-.walker-shoe { transform: rotate(-9deg); }
+.far-leg { color: #4e5354; --limb-phase: calc(var(--phase) - var(--stride) * .5); }
+.near-leg { color: var(--trouser); --limb-phase: var(--phase); }
+.walker-thigh { transform: rotate(-14deg); }
+.walker-shin { transform: rotate(16deg); }
+.walker-shoe { transform: rotate(-2deg); }
 .far-leg .walker-thigh { transform: rotate(12deg); }
-.far-leg .walker-shin { transform: rotate(8deg); }
-.far-leg .walker-shoe { transform: rotate(-20deg); }
+.far-leg .walker-shin { transform: rotate(7deg); }
+.far-leg .walker-shoe { transform: rotate(-19deg); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .street-traveller {
-    animation: street-pass var(--trip) linear var(--offset) infinite;
+  .motion-ready .street-traveller { animation: street-pass var(--trip) linear var(--offset) infinite; }
+
+  .motion-ready .street-sunset, .motion-ready .street-night, .motion-ready .street-lights,
+  .motion-ready .street-daylight, .motion-ready .day-cast, .motion-ready .street-foreground {
+    animation-duration: var(--cycle);
+    animation-delay: var(--sky-offset);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
-  .walker-thigh, .walker-shin, .walker-shoe, .walker-weight,
-  .walker-far-arm, .walker-near-arm {
+  .street-sunset { animation-name: street-twilight; }
+  .street-night { animation-name: street-nightfall; }
+  .street-lights { animation-name: street-lamplight; }
+  .street-daylight { animation-name: street-sunlight; }
+  .day-cast { animation-name: street-shadow; }
+  .street-foreground { animation-name: street-foreground-light; }
+
+  .motion-ready .street-walker :is(.walker-thigh, .walker-shin, .walker-shoe, .walker-weight,
+    .walker-trunk, .walker-near-arm, .walker-far-arm, .walker-forearm) {
     animation-duration: var(--stride);
     animation-delay: var(--limb-phase, var(--phase));
-    animation-timing-function: linear;
     animation-iteration-count: infinite;
+    animation-timing-function: linear;
     transform-origin: 0 0;
   }
   .walker-thigh { animation-name: street-thigh; }
   .walker-shin { animation-name: street-shin; }
   .walker-shoe { animation-name: street-shoe; }
-  .walker-weight { animation-name: street-weight; animation-timing-function: ease-in-out; }
-  .walker-near-arm, .walker-far-arm {
-    animation-name: street-arm;
-    animation-timing-function: ease-in-out;
-    transform-origin: -.4px -22.4px;
-  }
-  .walker-far-arm { animation-delay: calc(var(--phase) - var(--stride) / 2); }
-  .background-motion-paused .street-traveller,
-  .background-motion-paused .street-walker * { animation-play-state: paused; }
+  .walker-weight { animation-name: street-weight; }
+  .walker-trunk { animation-name: street-trunk; }
+  .walker-near-arm, .walker-far-arm { animation-name: street-arm; }
+  .walker-forearm { animation-name: street-elbow; }
+  .walker-far-arm { --limb-phase: calc(var(--phase) - var(--stride) * .5); }
+  .background-motion-paused .street-scene *, .street-offscreen .street-scene *,
+  .modal-open .street-scene * { animation-play-state: paused; }
 }
+@keyframes street-pass { from { transform: translateX(var(--start)); } to { transform: translateX(var(--end)); } }
+/* Full daylight, peach dusk, blue night, then a warm dawn. */
+@keyframes street-twilight { 0%, 13%, 55%, 64%, 100% { opacity: 0; } 32% { opacity: 1; } 83% { opacity: .82; } }
+@keyframes street-nightfall { 0%, 25%, 91%, 100% { opacity: 0; } 49%, 65% { opacity: 1; } }
+@keyframes street-lamplight { 0%, 26%, 89%, 100% { opacity: 0; } 46%, 66% { opacity: .97; } }
+@keyframes street-sunlight { 0%, 13%, 98%, 100% { opacity: .96; } 32%, 82% { opacity: 0; } }
+@keyframes street-shadow { 0%, 18%, 96%, 100% { opacity: .22; } 42%, 74% { opacity: 0; } }
+@keyframes street-foreground-light { 0%, 18%, 94%, 100% { filter: brightness(1); } 49%, 65% { filter: brightness(.68); } }
 
-@keyframes street-pass {
-  from { transform: translateX(var(--start)); }
-  to { transform: translateX(var(--end)); }
-}
-@keyframes street-weight {
-  0%, 50%, 100% { transform: translateY(0); }
-  25%, 75% { transform: translateY(-.55px); }
-}
 @keyframes street-arm {
-  0%, 100% { transform: rotate(17deg); }
-  50% { transform: rotate(-19deg); }
+  0%, 100% { transform: rotate(16deg); } 12% { transform: rotate(20deg); } 30% { transform: rotate(5deg); }
+  52% { transform: rotate(-17deg); } 64% { transform: rotate(-20deg); } 81% { transform: rotate(-4deg); }
+}
+@keyframes street-elbow {
+  0%, 100% { transform: rotate(-8deg); } 23% { transform: rotate(-3deg); } 60% { transform: rotate(-18deg); }
+}
+@keyframes street-trunk {
+  0%, 50%, 100% { transform: translate(.12px, 0); } 25%, 75% { transform: translate(-.12px, .1px); }
 }
 
-/* Joint angles for a planted heel, weight transfer, toe-off, and a bent-knee swing.
-   The shoe counter-rotates so its sole settles flat through the stance phase. */
+/* Joint angles for a 7.15-unit thigh and 7.25-unit shin. The heel lands ahead; the sole
+   stays at one world position until the heel rises, then the knee swings the foot through. */
 @keyframes street-thigh {
-  0% { transform: rotate(-22.9deg); }
-  10% { transform: rotate(-23.0deg); }
-  20% { transform: rotate(-15.2deg); }
-  25% { transform: rotate(-12.3deg); }
-  30% { transform: rotate(-11.0deg); }
-  40% { transform: rotate(-9.0deg); }
-  50% { transform: rotate(-9.5deg); }
-  55% { transform: rotate(-10.0deg); }
-  60% { transform: rotate(-6.0deg); }
-  65% { transform: rotate(-4.4deg); }
-  70% { transform: rotate(-12.3deg); }
-  75% { transform: rotate(-26.6deg); }
-  80% { transform: rotate(-40.9deg); }
-  85% { transform: rotate(-47.6deg); }
-  90% { transform: rotate(-44.3deg); }
-  95% { transform: rotate(-32.8deg); }
-  100% { transform: rotate(-22.9deg); }
+  0%, 100% { transform: rotate(-28.8deg); }
+  5% { transform: rotate(-30.8deg); }
+  10% { transform: rotate(-29.5deg); }
+  15% { transform: rotate(-25.5deg); }
+  20% { transform: rotate(-19.1deg); }
+  25% { transform: rotate(-11.6deg); }
+  30% { transform: rotate(-4.5deg); }
+  35% { transform: rotate(-0.3deg); }
+  40% { transform: rotate(1.8deg); }
+  45% { transform: rotate(3.0deg); }
+  50% { transform: rotate(2.3deg); }
+  55% { transform: rotate(0.6deg); }
+  60% { transform: rotate(1.0deg); }
+  65% { transform: rotate(0.8deg); }
+  70% { transform: rotate(0.0deg); }
+  75% { transform: rotate(-10.8deg); }
+  80% { transform: rotate(-27.9deg); }
+  85% { transform: rotate(-39.8deg); }
+  90% { transform: rotate(-42.5deg); }
+  95% { transform: rotate(-37.9deg); }
 }
 @keyframes street-shin {
-  0% { transform: rotate(9.5deg); }
-  10% { transform: rotate(21.5deg); }
-  20% { transform: rotate(18.0deg); }
-  25% { transform: rotate(18.3deg); }
-  30% { transform: rotate(21.6deg); }
-  40% { transform: rotate(29.9deg); }
-  50% { transform: rotate(44.2deg); }
-  55% { transform: rotate(52.6deg); }
-  60% { transform: rotate(51.6deg); }
-  65% { transform: rotate(48.8deg); }
-  70% { transform: rotate(57.0deg); }
-  75% { transform: rotate(71.5deg); }
-  80% { transform: rotate(80.4deg); }
-  85% { transform: rotate(74.1deg); }
-  90% { transform: rotate(54.8deg); }
-  95% { transform: rotate(27.1deg); }
-  100% { transform: rotate(9.5deg); }
+  0%, 100% { transform: rotate(14.2deg); }
+  5% { transform: rotate(24.1deg); }
+  10% { transform: rotate(29.1deg); }
+  15% { transform: rotate(29.6deg); }
+  20% { transform: rotate(25.4deg); }
+  25% { transform: rotate(18.8deg); }
+  30% { transform: rotate(13.0deg); }
+  35% { transform: rotate(12.8deg); }
+  40% { transform: rotate(16.9deg); }
+  45% { transform: rotate(22.7deg); }
+  50% { transform: rotate(32.0deg); }
+  55% { transform: rotate(41.7deg); }
+  60% { transform: rotate(45.7deg); }
+  65% { transform: rotate(55.9deg); }
+  70% { transform: rotate(57.8deg); }
+  75% { transform: rotate(61.9deg); }
+  80% { transform: rotate(65.6deg); }
+  85% { transform: rotate(56.7deg); }
+  90% { transform: rotate(40.7deg); }
+  95% { transform: rotate(24.8deg); }
 }
 @keyframes street-shoe {
-  0% { transform: rotate(3.4deg); }
-  10% { transform: rotate(1.6deg); }
-  20% { transform: rotate(-2.9deg); }
-  25% { transform: rotate(-6.0deg); }
-  30% { transform: rotate(-10.7deg); }
-  40% { transform: rotate(-20.9deg); }
-  50% { transform: rotate(-24.7deg); }
-  55% { transform: rotate(-21.3deg); }
-  60% { transform: rotate(-18.5deg); }
-  65% { transform: rotate(-24.4deg); }
-  70% { transform: rotate(-37.7deg); }
-  75% { transform: rotate(-45.0deg); }
-  80% { transform: rotate(-40.6deg); }
-  85% { transform: rotate(-30.0deg); }
-  90% { transform: rotate(-17.0deg); }
-  95% { transform: rotate(-3.3deg); }
-  100% { transform: rotate(3.4deg); }
+  0%, 100% { transform: rotate(1.6deg); }
+  5% { transform: rotate(3.5deg); }
+  10% { transform: rotate(0.4deg); }
+  15% { transform: rotate(-4.1deg); }
+  20% { transform: rotate(-6.3deg); }
+  25% { transform: rotate(-7.2deg); }
+  30% { transform: rotate(-8.4deg); }
+  35% { transform: rotate(-12.4deg); }
+  40% { transform: rotate(-18.7deg); }
+  45% { transform: rotate(-24.4deg); }
+  50% { transform: rotate(-26.7deg); }
+  55% { transform: rotate(-22.7deg); }
+  60% { transform: rotate(-13.9deg); }
+  65% { transform: rotate(-18.8deg); }
+  70% { transform: rotate(-28.1deg); }
+  75% { transform: rotate(-33.4deg); }
+  80% { transform: rotate(-32.6deg); }
+  85% { transform: rotate(-20.8deg); }
+  90% { transform: rotate(-8.1deg); }
+  95% { transform: rotate(0.1deg); }
+}
+@keyframes street-weight {
+  0%, 100% { transform: translateY(0.447px); }
+  5% { transform: translateY(0.549px); }
+  10% { transform: translateY(0.48px); }
+  15% { transform: translateY(0.266px); }
+  20% { transform: translateY(-0.012px); }
+  25% { transform: translateY(-0.247px); }
+  30% { transform: translateY(-0.349px); }
+  35% { transform: translateY(-0.28px); }
+  40% { transform: translateY(-0.066px); }
+  45% { transform: translateY(0.212px); }
+  50% { transform: translateY(0.447px); }
+  55% { transform: translateY(0.549px); }
+  60% { transform: translateY(0.48px); }
+  65% { transform: translateY(0.266px); }
+  70% { transform: translateY(-0.012px); }
+  75% { transform: translateY(-0.247px); }
+  80% { transform: translateY(-0.349px); }
+  85% { transform: translateY(-0.28px); }
+  90% { transform: translateY(-0.066px); }
+  95% { transform: translateY(0.212px); }
 }

@@ -1,11 +1,11 @@
 /* Titles, controls and reading copy use the same two local families on every route. */
 h1, h2, h3, h4, .wordmark-name, .footer-name {
   font-family: var(--display);
-  font-weight: 650;
-  letter-spacing: -.035em;
+  font-weight: 400;
+  letter-spacing: -.024em;
 }
-h1, h2 { line-height: 1.08; }
-.wordmark-name, .footer-name { font-weight: 750; }
+h1, h2 { line-height: 1.13; }
+.wordmark-name, .footer-name { letter-spacing: -.035em; }
 .footer-name { font-size: clamp(1.4rem, 2vw, 2rem); }
 .page-heading { padding-block: 0 .5rem; margin-bottom: clamp(1.35rem, 3.5vh, 2.5rem); }
 .eyebrow { text-transform: none; font-weight: 700; font-size: .875rem; letter-spacing: .015em; }
@@ -24,22 +24,10 @@ h1, h2 { line-height: 1.08; }
   text-underline-offset: .24em;
 }
 .street-home {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);align-items:center;gap:clamp(2rem,4vw,6rem);padding-block:clamp(1rem,3vw,4rem);}
-.street-intro h1 {font-size:clamp(3rem,5.6vw,7rem);line-height:.98;letter-spacing:-.055em;}
-.street-intro p {max-width:38ch;margin:1.2rem 0 .8rem;font-size:clamp(1.05rem,1.35vw,1.35rem);line-height:1.55;text-align:start;}
-.street-exhibit {position:relative;isolation:isolate;overflow:hidden;border-radius:.75rem;background:#b6dad2;}
-.street-scene {display:block;width:100%;height:auto;--sky:#b6dad2;--hill:#91b9a2;--window:#63827c;--shop:#8caaa0;--walk:#d7cbb4;--road:#869891;--tree:#4c8768;--lamp:#e8e1c2;}
-.street-sky {fill:var(--sky);}
-.street-stars,.street-glow {opacity:0;}
-.street-switch {position:absolute;top:.85rem;left:.85rem;width:7.6rem;height:2.75rem;margin:0;opacity:0;z-index:2;cursor:pointer;}
-.street-exhibit label {position:absolute;top:.85rem;left:.85rem;width:7.6rem;height:2.75rem;display:flex;padding:.22rem;align-items:stretch;background:#faf8ec;color:#204236;border-radius:2rem;font-size:.87rem;font-weight:750;}
-.street-exhibit label span {flex:1;display:grid;place-items:center;border-radius:inherit;}
-.street-switch:not(:checked) + label span:first-child,.street-switch:checked + label span:last-child {background:#24483b;color:white;}
-.street-switch:focus-visible + label {outline:3px solid #e07832;outline-offset:3px;}
-.street-switch:checked ~ svg {--sky:#27374e;--hill:#415666;--window:#ffd887;--shop:#d9ad68;--walk:#979386;--road:#566769;--tree:#315c4e;--lamp:#ffe697;}
-.street-switch:checked ~ svg .street-sun {opacity:0;}
-.street-switch:checked ~ svg .street-stars {opacity:1;}
-.street-switch:checked ~ svg .street-glow {opacity:.25;}
-@media(prefers-reduced-motion:no-preference){.street-scene * {transition:fill .45s,opacity .45s;}}
+.street-intro h1 { font-size: clamp(3rem, 5.35vw, 6.8rem); line-height: 1.04; letter-spacing: -.04em; }
+.street-intro p { max-width: 37ch; margin: 1.2rem 0 .8rem; font-size: clamp(1.125rem, 1.4vw, 1.45rem); line-height: 1.55; text-align: start; }
+.street-exhibit { position: relative; isolation: isolate; overflow: hidden; border-radius: .75rem; background: #88bfd0; }
+.street-scene { display: block; width: 100%; height: auto; }
 @media(max-width:52rem){.street-home{grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:.5rem;}.street-intro p{max-width:48ch;}.street-exhibit{margin-top:.25rem;}}
 .home-more { margin-top: clamp(2rem, 3.8vw, 4rem); }
 .home-more .collection-heading {
@@ -105,17 +93,6 @@ h1, h2 { line-height: 1.08; }
   border: 1px solid var(--border); border-radius: 2rem; min-height: 44px;
   padding: .5rem 1rem; background: var(--card); color: var(--text);
 }
-@media (max-width: 44rem) {
-  .ambient-map {
-    opacity: .64;
-    mask-image: linear-gradient(90deg, black, #0008 9%, #0004 22%, #0003 50%, #0004 78%, #0008 91%, black);
-    -webkit-mask-image: linear-gradient(90deg, black, #0008 9%, #0004 22%, #0003 50%, #0004 78%, #0008 91%, black);
-  }
-}
-@media (min-width: 44.01rem) {
-  .ambient-map { mask-image: linear-gradient(90deg, black, #0005 12%, #0002 32%, #0001 50%, #0002 68%, #0005 88%, black); }
-}
-
 .figure-art { position: relative; min-width: 0; }
 .figure-art > img { display: block; width: 100%; height: auto; border-bottom: 0; }
 .image-enlarge, .corridor-preview .image-enlarge {
@@ -142,7 +119,7 @@ h1, h2 { line-height: 1.08; }
   margin-block: 1.5rem 3rem;
 }
 .map-essay-entry { min-width: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
-.map-essay-entry h3 { margin: 0; font: 600 clamp(1.6rem, 2.3vw, 2.4rem)/1.15 var(--display); }
+.map-essay-entry h3 { margin: 0; font: 400 clamp(1.6rem, 2.3vw, 2.4rem)/1.18 var(--display); }
 .map-essay-entry .report-figure { margin: 1rem 0; }
 .map-essay-entry p { margin: 0; max-width: 62ch; text-align: start; line-height: 1.7; }
 @media (min-width: 68rem) {
@@ -172,7 +149,7 @@ h1, h2 { line-height: 1.08; }
 .post-header h1 {
   max-inline-size: none;
   font-size: clamp(2.4rem, 4.4vw, 4.4rem);
-  line-height: 1.02;
+  line-height: 1.1;
 }
 .post-header > p:not(.eyebrow) { font-size: clamp(1.05rem, .95rem + .3vw, 1.2rem); }
 .post-overview { gap: 1.25rem 2rem; padding-block: 1.15rem; margin-bottom: 1.6rem; }
@@ -220,7 +197,7 @@ h1, h2 { line-height: 1.08; }
 .report-contents .copy-status { display: inline; min-height: 0; }
 .report-content {
   font-size: clamp(1.0625rem, .8rem + .52vw, 1.45rem);
-  line-height: 1.68;
+  line-height: 1.7;
 }
 .report-content > :is(p, ul, ol, blockquote) { max-inline-size: none; }
 .report-content > p { text-wrap: pretty; hyphens: manual; margin-bottom: 1rem; }
@@ -262,15 +239,6 @@ h1, h2 { line-height: 1.08; }
 }
 .report-figure .figure-art > .image-enlarge:hover { text-decoration: underline; }
 
-@media (min-width: 55rem) {
-  .report-page .ambient-map {
-    --report-edge: max(13%, calc((100% - var(--report-width)) / 2));
-    --report-mask: linear-gradient(90deg, #000, #0007 8%, #0001 var(--report-edge), transparent 44%,
-      transparent 56%, #0001 calc(100% - var(--report-edge)), #0007 92%, #000);
-    -webkit-mask-image: var(--report-mask);
-    mask-image: var(--report-mask);
-  }
-}
 @media (max-width: 32rem) {
   .post-header h1 { font-size: clamp(2.1rem, 8.8vw, 3rem); }
   .report-contents ol { flex-direction: column; }
