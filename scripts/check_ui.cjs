@@ -20,6 +20,7 @@ const routes = [
 const sizes = [
   {name:'laptop',width:1280,height:800,minPageWidth:1150,minReportWidth:900},
   {name:'desktop',width:1440,height:1000,minPageWidth:1300,minReportWidth:980},
+  {name:'short-desktop',width:1920,height:720},
   {name:'full-hd',width:1920,height:1080,minPageWidth:1700,minReportWidth:1200},
   {name:'wide',width:2560,height:1440,minPageWidth:2050,minReportWidth:1300},
   {name:'tablet',width:768,height:1024},
@@ -140,13 +141,16 @@ async function checkPlanningFigures(page, base) {
             });
             assert.deepEqual(fonts, ['Source Sans 3', 'Young Serif', 'Young Serif']);
             if (i >= 3) {
-              const figures = await page.locator('.post-hero img, .report-content > .report-figure img, .post-uniform-figures .report-figure img, .corridor-film-poster').all();
+              const figures = await page.locator('.post-hero img, .report-figure .figure-art > img, .corridor-film-poster, .network-frame svg, .market-frame img').all();
               const prose = await page.locator('.report-content > p').first().boundingBox();
               assert.ok(figures.length > 0);
               for (const figure of figures) {
                 const box = await figure.boundingBox();
-                assert.ok(Math.abs(box.x - prose.x) < 2 && Math.abs(box.width - prose.width) < 2,
-                  name + ' ' + size.name + ' artwork must align with the text on ' + routes[i]);
+                assert.ok(box.width <= prose.width + 2 && box.height <= Math.min(size.height * .8, size.height - 112) + 2,
+                  name + ' ' + size.name + ' full artwork must fit both dimensions on ' + routes[i]);
+                if (await figure.evaluate(el => el.closest('.report-figure, .post-hero, .project-map-stage') !== null)) {
+                  assert.ok(Math.abs(box.x + box.width / 2 - prose.x - prose.width / 2) < 2, 'Centre standalone artwork');
+                }
                 if (await figure.evaluate(img => img.complete && img.naturalWidth > 0 && !img.matches('.corridor-film-poster'))) {
                   const ratio = await figure.evaluate(img => img.naturalHeight / img.naturalWidth);
                   assert.ok(Math.abs(box.height - ratio * box.width) < 2, 'Artwork should keep its intrinsic proportions');
