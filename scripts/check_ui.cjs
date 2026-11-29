@@ -121,6 +121,12 @@ function corridorIsMoving() {
             }));
             assert.equal(planes.length, 1);
             assert.ok(Math.abs(planes[0][0] - planes[0][1]) < .001, 'City dots must remain circular');
+            if (i === 0 && size.width <= 430) {
+              const [scale, , offset] = planes[0];
+              const content = await page.locator('main').boundingBox();
+              assert.ok(540 * scale + offset < content.x, 'The left lane fits in the phone gutter');
+              assert.ok(940 * scale + offset > content.x + content.width, 'The right lane fits in the phone gutter');
+            }
             if(size.name==='iphone' || size.name==='desktop') {
               await page.screenshot({path:'ui-checks/'+name+'-'+size.name+'-'+theme+'-'+i+'.png'});
             }

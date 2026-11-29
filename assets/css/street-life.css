@@ -19,8 +19,16 @@
 .street-playback {
   position: absolute; top: .65rem; right: .65rem; z-index: 1;
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-  padding: 0; border: 1px solid #ffffff9c; border-radius: 50%;
-  background: #203f3aed; color: #fff9ed;
+  padding: 0; border: 0; border-radius: 50%; isolation: isolate;
+  background: transparent; color: #fff9ed;
+}
+.street-playback::before {
+  content: ""; position: absolute; inset: .2rem; z-index: -1; border-radius: inherit;
+  background: #203f3aed; border: 1px solid #ffffff9c;
+}
+@media (max-width: 32rem) {
+  .street-playback { top: .2rem; right: .2rem; }
+  .street-playback::before { inset: .35rem; }
 }
 .street-playback svg { width: 1.05rem; height: 1.05rem; }
 .street-playback:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 6px #244b41; }

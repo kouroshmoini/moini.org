@@ -36,8 +36,9 @@
 
     const {width, height} = svg.getBoundingClientRect();
     if (width <= 0 || height <= 0) return;
-    // Fit the two side streets to the width, then frame the height at the same scale.
-    const mapWidth = 510;
+    // Align the two outer lanes with the phone gutters so traffic remains visible beside images.
+    const gutterLane = Math.min(12, width * .022);
+    const mapWidth = 400 / (1 - 2 * gutterLane / width);
     const mapHeight = mapWidth * height / width;
     setFrame(`${740 - mapWidth / 2} ${(1000 - mapHeight) / 2} ${mapWidth} ${mapHeight}`, 'xMidYMid meet');
   }
