@@ -274,7 +274,9 @@ function corridorIsMoving() {
           async function sample(phase) {
             for (const animation of animations) {
               const timing = animation.effect.getTiming();
-              animation.currentTime = (animation.effect.target === walker ? 16000 : 0) + timing.delay + cycle * (1 + phase);
+              // Stay mid-route even when a walker's initial stagger exceeds half its trip.
+              const tripTime = animation.effect.target === walker ? 1.4 * timing.duration : 0;
+              animation.currentTime = tripTime + timing.delay + cycle * (1 + phase);
             }
             await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
             const toScene = walker.ownerSVGElement.getScreenCTM().inverse().multiply(shoe.getScreenCTM());
