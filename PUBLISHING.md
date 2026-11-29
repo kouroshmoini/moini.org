@@ -66,4 +66,4 @@ Keep the interactive opening independent of the posts. Keep the site name in the
 
 Keep Source Sans 3 for reading and controls and Young Serif for the name and headings, including the résumé. Both font files and their licences live under `assets/fonts/`. Make type and spacing changes in the shared styles so the navigation, posts, archive and résumé stay consistent.
 
-A standalone photo, cover, map or film spans the same fluid column as the surrounding prose. Preserve its aspect ratio and check the actual image edges in a short viewport as well as a wide one. In a multi-image layout each illustration fills its own column. Keep enlargement accessible by link, touch and keyboard. Check the résumé in print as well as on screen.
+A standalone photo, cover, map or film fits within the reading column and available screen height. Preserve its aspect ratio and check the actual image edges in a short viewport as well as a wide one. In a multi-image layout each illustration fills its own column. Keep enlargement accessible by link, touch and keyboard. Check the résumé in print as well as on screen.
