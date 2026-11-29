@@ -15,14 +15,14 @@
       "label": "Labrador–Island Link",
       "heading": "Labrador to Newfoundland",
       "value": "About 1,100 km",
-      "detail": "The line crosses the Strait of Belle Isle and runs the length of Newfoundland to Soldiers Pond, where it connects to the island grid."
+      "detail": "Electricity from Labrador reaches Newfoundland’s grid through a transmission corridor that crosses the Strait of Belle Isle."
     },
     {
       "key": "maritime-link",
       "label": "Maritime Link",
       "heading": "Newfoundland to Nova Scotia",
       "value": "About 180 km subsea",
-      "detail": "The Maritime Link reaches the island grid in western Newfoundland. Its roughly 180 km underwater section crosses Cabot Strait from Cape Ray to Point Aconi on Cape Breton."
+      "detail": "The paper describes a second connection that carries power from Newfoundland to Nova Scotia. Its underwater section is about 180 km long."
     }
   ],
   "estimates": [

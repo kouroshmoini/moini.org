@@ -23,13 +23,13 @@ heights:
 market:
   - key: route
     label: "1 · Walking route"
-    heading: "Can people follow the painted line when the market is busy?"
-    detail: "Trace the red marking through the plaza during setup and peak hours. Record where people using mobility aids have to turn aside, where queues cross the route, and whether the marking remains visible after dark."
+    heading: "Where does the walking route continue?"
+    detail: "Follow the red marking across the foreground and into the plaza. During a pilot, watch where people keep to that route and where they leave it."
   - key: seating
     label: "2 · Seating"
-    heading: "Can people pause without narrowing the route?"
-    detail: "Observe which seats people use, where companions wait, and whether someone can sit alongside a group using a mobility device. Check the walking space again when the seats are occupied."
+    heading: "Where can people stop?"
+    detail: "The benches sit along the route. Observe where people choose to sit and how others walk past occupied seats."
   - key: service
     label: "3 · Vendor edge"
-    heading: "Where do queues and deliveries go?"
-    detail: "Watch the edge of the food truck as orders are placed and collected. Before a pilot, agree on delivery times and protected hospital access with the site operator, then check those arrangements during the event."
+    heading: "How would the food truck share the space?"
+    detail: "The truck faces the plaza. A pilot could show where customers wait and whether that leaves the walking route and hospital access clear."

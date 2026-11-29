@@ -37,3 +37,9 @@ Converted the existing introductory paragraphs and coverage list to research foc
 ## Follow-up: quieter identity and richer interactions
 
 Replaced “Understanding places. Planning change.” with “Urban planning, GIS & research.” The homepage introduction now describes a collection of planning projects rather than a promotional promise. No project facts changed. Replaced the circular initials with a name-based wordmark and discipline line. Added map-matched category swatches to the existing land-use area table; quantities are unchanged. Technical images now sit on white in both themes. Added image-gallery previous/next, keyboard navigation, zoom/fit, original-image access, estimated reading time and copy-section-link controls. Expanded finite interaction and scroll motion while retaining reduced-motion support and excluding glare.
+
+## Review against project documents, November 2026
+
+- Muskrat Falls. The 17-page paper supports the project description on pp. 2–3, contracting on pp. 3–5, costs and financing on pp. 6–11, and consultation and mitigation on pp. 12–13. The chart uses the estimates on p. 6 and Appendix B on p. 17. Infrastructure labels and the map geometry carry separate cartographic credits.
+- Hochelaga-Maisonneuve. Both PDF filenames resolve to the same 32-page capstone. PDF pages 4–7 cover the site and vision, 10–15 the transit alternatives, slopes and coverage, and 16–20 the streets, uses and heights. The two dwelling counts on PDF pp. 19–20 are reported with their original labels. Grades over 100 metres are calculated illustrations.
+- Chinatown. The original concept-plan and community-themes graphics support the design descriptions. Kourosh’s written project summary and planning résumé document his fieldwork and GIS role. The full URBS 333 poster was unavailable for this review. The field-check questions describe a possible pilot. Removed the theoretical discussion that could not be traced to these materials.

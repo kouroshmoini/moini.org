@@ -7,3 +7,5 @@
 - Browser zoom/pan and gallery behavior are handled by the shared image viewer. No before/after comparison is added because the available visuals are not verified matched before/after views.
 
 For future projects, add reviewed values and descriptions in `_data/project_interactions.json`. Use the shared includes and preserve image dimensions. Positions for Chinatown markers are defined in `assets/css/projects.css` against the approved artwork dimensions.
+
+Selecting a Chinatown marker pins its drawing on the map. Scrolling preserves that selection. A second activation or Escape dismisses it. The four text descriptions retain their original section links.

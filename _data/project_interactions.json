@@ -1,9 +1,9 @@
 {
   "chinatown": [
-    {"id":"safer-crossing","number":1,"title":"Safer crossing","detail":"Bollards, traffic calming and lighting define the pedestrian-priority entrance near Boulevard Saint-Laurent."},
-    {"id":"art-and-wayfinding","number":2,"title":"Art and wayfinding","detail":"Painted pavement and murals connect side passages to the main street east of Rue Saint-Dominique."},
-    {"id":"outdoor-activity","number":3,"title":"Outdoor activity","detail":"Table tennis, seating and clear circulation support informal gathering between Rue De Bullion and Avenue de l’Hôtel-de-Ville."},
-    {"id":"alley-mural","number":4,"title":"Alley mural","detail":"A mural near Rue Sainte-Élisabeth marks an alley entrance and extends the corridor’s visual identity."}
+    {"id":"safer-crossing","image":"illuminated-path.jpg","alt":"A lit pedestrian path with a painted red line.","number":1,"title":"Safer crossing","detail":"Bollards, traffic calming and lighting define the pedestrian-priority entrance near Boulevard Saint-Laurent."},
+    {"id":"art-and-wayfinding","image":"mural-walkway.jpg","alt":"A painted route beside a mural.","number":2,"title":"Art and wayfinding","detail":"Painted pavement and murals connect side passages to the main street east of Rue Saint-Dominique."},
+    {"id":"outdoor-activity","image":"ping-pong-courtyard.jpg","alt":"A table-tennis courtyard with seating.","number":3,"title":"Outdoor activity","detail":"Table tennis, seating and clear circulation support informal gathering between Rue De Bullion and Avenue de l’Hôtel-de-Ville."},
+    {"id":"alley-mural","image":"alley-mural.jpg","alt":"The team’s alley-mural concept.","number":4,"title":"Alley mural","detail":"A mural near Rue Sainte-Élisabeth marks an alley entrance and extends the corridor’s visual identity."}
   ],
   "landuse": [
     {"id":"residential","name":"Residential","percent":64,"area":"231,726","detail":"The largest component of the proposed district, with residential buildings generally ranging from 3 to 4 storeys."},

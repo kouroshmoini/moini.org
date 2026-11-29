@@ -30,7 +30,7 @@ This paper uses Muskrat Falls to examine how cost estimates, financing, and gove
 
 ## Project network
 
-The generating station and transmission links work as a regional system. The generating station is in Labrador. The Labrador–Island Link brings electricity to Newfoundland’s grid, and the Maritime Link connects Newfoundland to Nova Scotia. The two links meet the island grid in different places.
+The generating station and transmission links work as a regional system. The generating station is in Labrador. The Labrador–Island Link brings electricity to Newfoundland’s grid, and the Maritime Link connects Newfoundland to Nova Scotia. [Paper, pp. 2–3 and Appendix A]({{ site.data.muskrat_falls.pdf | relative_url }}#page=2)
 
 {% include muskrat-network.html %}
 
@@ -38,7 +38,7 @@ The paper places construction’s start in **2013** and first generation in **Se
 
 ## Cost and financing
 
-The 2012 sanction estimate for Muskrat Falls and its associated Nalcor-led transmission assets was **$7.4 billion**, including financing. The 2020 inquiry estimated **$12.7 billion** for that same project scope, about **72% above** the sanction estimate. The **$14.45 billion** figure uses a wider scope that also includes Emera’s Maritime Link.
+The 2012 sanction estimate for Muskrat Falls and its associated Nalcor-led transmission assets was **$7.4 billion**, including financing. The 2020 inquiry estimated **$12.7 billion** for that same project scope, about **72% above** the sanction estimate. The **$14.45 billion** figure uses a wider scope that also includes Emera’s Maritime Link. [Paper, pp. 6–7 and Appendix B]({{ site.data.muskrat_falls.pdf | relative_url }}#page=6)
 
 {% include muskrat-costs.html %}
 
@@ -67,7 +67,7 @@ The paper examines concerns about methylmercury associated with reservoir floodi
 
 ## Planning implications
 
-The case highlights three tasks for infrastructure planning: scrutinize costs before sanction, identify who bears overruns, and involve affected communities early enough to influence project design and mitigation. Project maps reveal how assets depend on one another, while financial tables show which agreements determine who pays. Both are necessary to understand the scale and consequences of a regional infrastructure decision.
+The case highlights three tasks for infrastructure planning: scrutinize costs before sanction, identify who bears overruns, and involve affected communities early enough to influence project design and mitigation. In the paper’s conclusion, the financing arrangements and the response to Indigenous concerns both raise the question of who had a say in decisions and who carried their consequences. [Paper, pp. 11–13]({{ site.data.muskrat_falls.pdf | relative_url }}#page=11)
 
 The public PDF omits the instructor’s name for privacy.
 
