@@ -37,6 +37,60 @@ function corridorIsMoving() {
     (!image.hidden && image.src.startsWith('blob:') && image.complete && image.naturalWidth > 0);
 }
 
+// Check the selected drawing as well as the text readers see alongside it.
+async function checkPlanningFigures(page, base) {
+  await page.goto(base + routes[5] + '#regional-network');
+  const network = page.locator('#regional-network');
+  const first = network.getByRole('tab', {name: 'Muskrat Falls', exact: true});
+  await first.press('End');
+  assert.equal(await network.getByRole('tab', {selected: true}).textContent(), 'Maritime Link');
+  assert.match(await network.getByRole('tabpanel').textContent(), /180 km subsea/);
+  const svg = network.locator('svg');
+  // The Northern Peninsula is well clear of the other link and the station.
+  const box = await svg.boundingBox();
+  await svg.click({position: {x: box.width * 313.2 / 560, y: box.height * 235.4 / 506}});
+  assert.equal(await network.getByRole('tab', {selected: true}).textContent(), 'Labrador–Island Link');
+  assert.equal(await network.locator('.trace-lil').evaluate(el => el.getAnimations().length), 0);
+
+  const costs = page.locator('#cost-comparison');
+  for (const [label, total] of [['2012 approval', 7.4], ['2020 inquiry', 12.7], ['Including Maritime Link', 14.45]]) {
+    await costs.getByRole('tab', {name: label}).click();
+    const plotted = await costs.locator('.cost-bar').evaluate(bar => {
+      const lengths = Array.from(bar.children, segment => segment.getBoundingClientRect().width);
+      return 15 * lengths.reduce((sum, length) => sum + length, 0) / bar.getBoundingClientRect().width;
+    });
+    assert.ok(Math.abs(plotted - total) < .02, label + ' must use the common 15-billion scale');
+  }
+
+  await page.goto(base + routes[4] + '#grade-comparison');
+  const grade = page.locator('#grade-comparison');
+  for (const [label, percent] of [['6% reference', 6], ['L’Assomption near 14%', 14]]) {
+    await grade.getByRole('tab', {name: label}).click();
+    const plotted = await grade.locator('.grade-section').evaluate(line => {
+      const matrix = line.getScreenCTM();
+      const start = line.getPointAtLength(0).matrixTransform(matrix);
+      const end = line.getPointAtLength(line.getTotalLength()).matrixTransform(matrix);
+      return 100 * (start.y - end.y) / (end.x - start.x);
+    });
+    assert.ok(Math.abs(plotted - percent) < .05, label + ' must plot the actual rise over run');
+  }
+  const heights = page.locator('#height-comparison');
+  await heights.getByRole('tab', {name: 'Upper end'}).click();
+  assert.deepEqual(await heights.locator('.height-high:visible').allTextContents(), ['4', '6', '12']);
+  assert.ok(await heights.locator('.upper-floor').evaluateAll(floors => floors.every(el => getComputedStyle(el).opacity === '1')));
+
+  await page.goto(base + routes[3] + '#market-pilot');
+  const market = page.locator('#market-pilot');
+  await market.locator('.pin-seating').click();
+  assert.equal(await market.getByRole('tab', {selected: true}).textContent(), '2 · Seating');
+  const vendor = market.getByRole('tab', {name: '3 · Vendor edge'});
+  await vendor.press('End');
+  assert.match(await market.getByRole('tabpanel').textContent(), /hospital access/);
+  await page.emulateMedia({media: 'print'});
+  assert.equal(await market.locator('.study-note:visible').count(), 3);
+  await page.emulateMedia({media: 'screen'});
+}
+
 (async () => {
   await fs.mkdir('ui-checks', {recursive:true});
   const base = process.env.UI_BASE_URL || await serveBuild();
@@ -318,6 +372,8 @@ function corridorIsMoving() {
       assert.equal(await page.locator('.ambient-map-agents').getAttribute('hidden'),'');
       assert.equal(await page.locator('.report-content > p').first().evaluate(e=>e.getAnimations().length),0);
       assert.equal(await page.locator('.proposal-statistics strong').first().evaluate(e=>e.querySelector('[aria-hidden]')!==null),false);
+      await checkPlanningFigures(page, base);
+      assert.deepEqual(errors, []);
       await context.close();
       const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
       const nojsPage=await nojs.newPage();
@@ -325,6 +381,11 @@ function corridorIsMoving() {
       assert.equal(await nojsPage.locator('#primaryNav').isVisible(),true);
       assert.equal(await nojsPage.locator('.report-contents').evaluate(e=>e.open),true);
       assert.ok(await nojsPage.locator('.map-essay-entry:visible').count()>1);
+      for (const [route, notes] of [[routes[4], 4], [routes[5], 6], [routes[3], 3]]) {
+        await nojsPage.goto(base + route);
+        assert.equal(await nojsPage.locator('.study-note:visible').count(), notes);
+        assert.equal(await nojsPage.locator('.study-tabs:visible').count(), 0);
+      }
       await nojs.close();
       const blockedVideo = await browser.newContext({viewport:{width:390,height:844}});
       const fallbackPage = await blockedVideo.newPage();

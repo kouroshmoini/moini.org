@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}?v=polish-20261117">
     <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}?v=type-20261129">
     <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=street-20261129">
+    {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/report-figures.css' | relative_url }}?v=studies-1">{% endif %}
   </head>
 
   <body{% if page.layout == 'post' %} class="report-page"{% endif %}>
@@ -130,7 +131,7 @@
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v=polish-20261117" defer></script>
     <script src="{{ '/assets/js/search.js' | relative_url }}?v=polish-20261117" defer></script>
     <script src="{{ '/assets/js/motion.js' | relative_url }}?v=type-20261129" defer></script>
-    <script src="{{ '/assets/js/report.js' | relative_url }}?v=essay-1" defer></script>
+    <script src="{{ '/assets/js/report.js' | relative_url }}?v=studies-1" defer></script>
     {% if jekyll.environment == 'production' and site.analytics.goatcounter_code and site.analytics.goatcounter_code != empty and page.noindex != true %}
       <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=polish-20261117" data-goatcounter-code="{{ site.analytics.goatcounter_code | escape }}" defer></script>
     {% endif %}

@@ -1,0 +1,43 @@
+{% assign ranges = site.data.planning_figures.heights %}
+<section id="height-comparison" class="study-plate heights-plate" data-comparison aria-labelledby="height-comparison-title">
+  <h3 id="height-comparison-title">How the proposed street wall changes</h3>
+  {% include study-tabs.html id="building-range" label="Ends of the proposed storey ranges" items=ranges %}
+  <div class="study-columns">
+    <div class="height-chart">
+      <svg viewBox="0 0 540 232" role="img" aria-labelledby="massing-title massing-desc">
+        <title id="massing-title">Three building types on a common ground line</title>
+        <desc id="massing-desc">Residential buildings have 3 to 4 storeys, mixed-use buildings 5 to 6 and buildings at selected edges 11 to 12. Each row in the drawing is one storey.</desc>
+        <defs>
+          <g id="res-floor"><rect class="floor-face" width="95" height="12"/><path class="floor-windows" d="M9 4h12 M28 4h12 M50 4h12 M72 4h12"/></g>
+          <g id="mixed-floor"><rect class="floor-face" width="108" height="12"/><path class="floor-windows" d="M9 4h14 M33 4h14 M60 4h14 M84 4h14"/></g>
+          <g id="edge-floor"><rect class="floor-face" width="67" height="12"/><path class="floor-windows" d="M8 4h9 M26 4h9 M46 4h11"/></g>
+          <g id="study-tree"><path class="tree-crown" d="M-8 -13Q-13 -17 -7 -23Q-6 -32 1 -32Q9 -32 9 -24Q16 -17 9 -13Q2 -8 -8 -13Z"/><path class="tree-trunk" d="M1 -1v-18"/></g>
+        </defs>
+        <g class="height-grid"><path d="M35 40H504 M35 112H504"/></g>
+        <g class="building-res" transform="translate(44 184)">
+          {% for n in (1..3) %}{% assign floor_y = n | times: -12 %}<use href="#res-floor" y="{{ floor_y }}"/>{% endfor %}
+          <use href="#res-floor" y="-48" class="upper-floor"/>
+        </g>
+        <g class="building-mixed" transform="translate(201 184)">
+          {% for n in (1..5) %}{% assign floor_y = n | times: -12 %}<use href="#mixed-floor" y="{{ floor_y }}"/>{% endfor %}
+          <path class="shop-front" d="M2 -11h104v10H2Z M26 -11V-1 M54 -11V-1 M82 -11V-1"/>
+          <use href="#mixed-floor" y="-72" class="upper-floor"/>
+        </g>
+        <g class="building-edge" transform="translate(397 184)">
+          {% for n in (1..11) %}{% assign floor_y = n | times: -12 %}<use href="#edge-floor" y="{{ floor_y }}"/>{% endfor %}
+          <use href="#edge-floor" y="-144" class="upper-floor"/>
+        </g>
+        <g class="height-tags" text-anchor="middle">
+          <text x="91.5" y="136"><tspan class="height-low">3</tspan><tspan class="height-high">4</tspan></text>
+          <text x="255" y="112"><tspan class="height-low">5</tspan><tspan class="height-high">6</tspan></text>
+          <text x="430.5" y="40"><tspan class="height-low">11</tspan><tspan class="height-high">12</tspan></text>
+        </g>
+        <use href="#study-tree" transform="translate(158 184)"/><use href="#study-tree" transform="translate(344 184) scale(.8)"/>
+        <path class="chart-datum" d="M26 184h487"/>
+        <g class="chart-label" text-anchor="middle"><text x="91.5" y="212">Residential</text><text x="255" y="212">Mixed-use</text><text x="430.5" y="212">Selected edges</text></g>
+      </svg>
+    </div>
+    <div class="study-notes">{% include study-notes.html id="building-range" items=ranges %}</div>
+  </div>
+  <p class="study-source">Each row represents one storey. The elevations compare the three height ranges in the team’s proposal. <a href="{{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=20">Capstone report, Figure 21</a></p>
+</section>

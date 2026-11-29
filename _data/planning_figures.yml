@@ -1,0 +1,35 @@
+grade:
+  - key: reference
+    label: "6% reference"
+    value: "6 m rise"
+    heading: "The study’s surface-tram reference"
+    detail: "Over 100 m of horizontal travel, a 6% grade gains 6 m in elevation. The team used that grade as a reference when screening routes."
+  - key: assomption
+    label: "L’Assomption near 14%"
+    value: "≈14 m rise"
+    heading: "A steeper section north of Sherbrooke"
+    detail: "Over the same run, the steepest grade identified on L’Assomption would gain about 8 m more than the reference. The team explored a tunnel on Viau between Sherbrooke and Pierre-de-Coubertin."
+heights:
+  - key: lower
+    label: Lower end
+    value: "3 · 5 · 11"
+    heading: "Storeys at the lower end"
+    detail: "The residential buildings are the lowest of the three types. Mixed-use buildings add room for housing above street-level commerce. Selected sites facing green space take the tallest buildings."
+  - key: upper
+    label: Upper end
+    value: "4 · 6 · 12"
+    heading: "Storeys at the upper end"
+    detail: "Each type gains one storey at the upper end of its range. The largest change in scale is between mixed-use streets and the selected sites at the edge of the redevelopment."
+market:
+  - key: route
+    label: "1 · Walking route"
+    heading: "Can people follow the painted line when the market is busy?"
+    detail: "Trace the red marking through the plaza during setup and peak hours. Record where people using mobility aids have to turn aside, where queues cross the route, and whether the marking remains visible after dark."
+  - key: seating
+    label: "2 · Seating"
+    heading: "Can people pause without narrowing the route?"
+    detail: "Observe which seats people use, where companions wait, and whether someone can sit alongside a group using a mobility device. Check the walking space again when the seats are occupied."
+  - key: service
+    label: "3 · Vendor edge"
+    heading: "Where do queues and deliveries go?"
+    detail: "Watch the edge of the food truck as orders are placed and collected. Before a pilot, agree on delivery times and protected hospital access with the site operator, then check those arrangements during the event."

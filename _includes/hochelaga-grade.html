@@ -1,0 +1,31 @@
+{% assign grades = site.data.planning_figures.grade %}
+<section id="grade-comparison" class="study-plate grade-plate" data-comparison aria-labelledby="grade-comparison-title">
+  <h3 id="grade-comparison-title">What does a 14% grade look like?</h3>
+  {% include study-tabs.html id="tram-grade" label="Tram grade comparison" items=grades %}
+  <div class="study-columns">
+    <div class="grade-chart">
+      <svg viewBox="0 0 540 200" role="img" aria-labelledby="grade-title grade-desc">
+        <title id="grade-title">Grade over a common 100-metre horizontal run</title>
+        <desc id="grade-desc">The study reference rises 6 metres. The steep section on L’Assomption rises about 14 metres over the same distance. Horizontal and vertical distances use the same scale.</desc>
+        <g class="grade-grid">
+          <path d="M45 90H445 M45 122H445 M145 60v86 M245 60v86 M345 60v86 M445 60v86"/>
+        </g>
+        <g class="chart-label"><text x="44" y="36">Elevation gain</text><text x="458" y="95">14 m</text><text x="458" y="126">6 m</text><text x="458" y="151">0 m</text></g>
+        <g transform="translate(45 146)">
+          <g class="grade-factor">
+            <path class="grade-area" d="M0 0 400 -24V0Z"/>
+            <path class="grade-section" d="M0 0 400 -24" vector-effect="non-scaling-stroke"/>
+          </g>
+          <path class="grade-reference" d="M0 0 400 -24"/>
+          <circle class="grade-end" cx="400" cy="-24" r="5"/>
+        </g>
+        <path class="chart-datum" d="M45 146H445 M45 153v8 M445 153v8"/>
+        <circle class="grade-start" cx="45" cy="146" r="4"/>
+        <text class="chart-label" x="245" y="182" text-anchor="middle">100 m horizontal distance</text>
+      </svg>
+      <ul class="study-legend grade-key"><li><i class="profile-key"></i>Selected grade</li><li><i class="ref-key"></i>6% study reference</li></ul>
+    </div>
+    <div class="study-notes">{% include study-notes.html id="tram-grade" items=grades %}</div>
+  </div>
+  <p class="study-source">Both axes use the same scale. The 100 m run illustrates the grade. The source profiles below show the actual corridors. <a href="{{ '/assets/uploads/revitalizing-hochelaga-maisonneuve/revitalizing-hochelaga-maisonneuve-public.pdf' | relative_url }}#page=13">Capstone report, slope profile summary</a></p>
+</section>
