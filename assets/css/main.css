@@ -1,24 +1,25 @@
 /* Design system: colours, type, spacing, layout and shared components. */
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 100 1000;
   font-display: swap;
 }
 @font-face {
-  font-family: "Young Serif";
-  src: url("../fonts/young-serif-latin.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
 }
 :root {
   color-scheme: light;
   --bg:#f5f7f2; --panel:#e9eee5; --card:#fff; --text:#18372d;
   --muted:#52665b; --accent:#2d6a50; --solid:#234e3e; --solid-ink:#fff; --border:#cfdacf;
-  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --display: "Young Serif", Georgia, serif;
+  --yellow: #f2ca45; --yellow-ink: #2c321c;
+  --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", var(--sans);
   --mono: var(--sans);
   --report-width: clamp(46rem, 19rem + 49vw, 83rem);
   --page:84rem; --reading:76ch; --radius:.8rem; --section:clamp(3.5rem,7vw,6.5rem);
@@ -30,7 +31,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:7rem}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:.22em}button,a{-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:5px}::selection{background:var(--solid);color:var(--solid-ink)}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:5px}::selection{background:var(--yellow);color:var(--yellow-ink)}
 h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:clamp(2.55rem,5.1vw,4.65rem)}h2{font-size:clamp(1.8rem,3vw,2.6rem)}h3{font-size:clamp(1.25rem,2vw,1.65rem)}
 p{margin:0 0 1.2rem}ul,ol{padding-left:1.3rem}li+li{margin-top:.5rem}strong{font-weight:600}
