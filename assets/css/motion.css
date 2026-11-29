@@ -29,7 +29,8 @@
     background: var(--accent); transform: scaleX(0); transform-origin: left;
     transition: transform var(--motion-fast);
   }
-  .nav a[aria-current]::after, .nav a:focus-visible::after { transform: scaleX(1); }
+  .nav a[aria-current]::after { display: none; }
+  .nav a:focus-visible::after { transform: scaleX(1); }
   .text-link span, .row-arrow, .figure-action { transition: transform var(--motion-fast) var(--motion-out); }
   .button:active, .icon-button:active { transform: scale(.97); }
   @media (hover: hover) and (pointer: fine) {

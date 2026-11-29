@@ -4,6 +4,12 @@
   font-weight: 400;
   line-height: 1.14;
 }
+.nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: .22em;
+  text-underline-offset: .32em;
+}
 .menu-toggle { display: none; }
 .menu-toggle svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .menu-toggle path { transform-origin: 12px 12px; }
@@ -39,6 +45,7 @@
   .nav-ready .nav a { min-height: 48px; display: flex; align-items: center; padding: .7rem 1rem; border-radius: .45rem; font-size: .95rem; }
   .nav-ready .nav a::after { display: none; }
   .nav-ready .nav a:is(:focus-visible,[aria-current]) { background: var(--panel); color: var(--accent); }
+  .nav-ready .nav a[aria-current] { text-decoration: none; background: var(--yellow); color: var(--yellow-ink); }
   .nav-contact { border-top: 1px solid var(--border); margin-top: .25rem; }
   .related-projects { grid-template-columns: 1fr; }
 }

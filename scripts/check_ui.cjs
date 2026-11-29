@@ -139,7 +139,7 @@ async function checkPlanningFigures(page, base) {
                 return [...document.fonts].some(face => face.family.replace(/["']/g, '') === family && face.status === 'loaded') ? family : '';
               });
             });
-            assert.deepEqual(fonts, ['Source Sans 3', 'Young Serif', 'Young Serif']);
+            assert.deepEqual(fonts, ['DM Sans', 'Bricolage Grotesque', 'Bricolage Grotesque']);
             if (i >= 3) {
               const figures = await page.locator('.post-hero img, .report-figure .figure-art > img, .corridor-film-poster, .network-frame svg, .market-frame img').all();
               const prose = await page.locator('.report-content > p').first().boundingBox();

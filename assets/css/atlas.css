@@ -1,7 +1,7 @@
 /* Titles, controls and reading copy use the same two local families on every route. */
 h1, h2, h3, h4, .wordmark-name, .footer-name {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: 640;
   letter-spacing: -.024em;
 }
 h1, h2 { line-height: 1.13; }
@@ -24,7 +24,25 @@ h1, h2 { line-height: 1.13; }
   text-underline-offset: .24em;
 }
 .street-home {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);align-items:center;gap:clamp(2rem,4vw,6rem);padding-block:clamp(1rem,3vw,4rem);}
-.street-intro h1 { font-size: clamp(3rem, 5.35vw, 6.8rem); line-height: 1.04; letter-spacing: -.04em; }
+.street-intro h1 { font-weight: 735; font-size: clamp(3rem, 5.35vw, 6.8rem); line-height: 1.04; letter-spacing: -.04em; }
+.street-intro .text-link {
+  margin-top: .8rem;
+  padding: .45rem 1.05rem;
+  border-radius: 2rem;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 700;
+}
+.entry-date::before, .page-heading > .eyebrow::before, .about-heading .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.25em;
+  height: .31em;
+  margin-inline-end: .48em;
+  vertical-align: .18em;
+  border-radius: 1em;
+  background: var(--yellow);
+}
 /* Let the street map show in the gutters and the gaps between posts while
    keeping passing dots clear of the introduction and the post summaries. */
 .street-intro, .entry-copy { position: relative; isolation: isolate; }
@@ -125,7 +143,7 @@ h1, h2 { line-height: 1.13; }
   margin-block: 1.5rem 3rem;
 }
 .map-essay-entry { min-width: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
-.map-essay-entry h3 { margin: 0; font: 400 clamp(1.6rem, 2.3vw, 2.4rem)/1.18 var(--display); }
+.map-essay-entry h3 { margin: 0; font: 640 clamp(1.6rem, 2.3vw, 2.4rem)/1.18 var(--display); }
 .map-essay-entry .report-figure { margin: 1rem 0; }
 .map-essay-entry p { margin: 0; max-width: 62ch; text-align: start; line-height: 1.7; }
 @media (min-width: 68rem) {
@@ -197,6 +215,11 @@ h1, h2 { line-height: 1.13; }
   margin: 0;
   padding: .35rem .65rem;
   font-size: .88rem;
+}
+.report-contents a[aria-current] {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 650;
 }
 .report-contents .copy-section { margin-inline: .65rem; min-height: 2.5rem; padding: 0; }
 .report-contents .copy-status { display: inline; min-height: 0; }
