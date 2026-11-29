@@ -45,6 +45,11 @@ async function checkPlanningFigures(page, base) {
   const first = network.getByRole('tab', {name: 'Muskrat Falls', exact: true});
   await first.press('End');
   assert.equal(await network.getByRole('tab', {selected: true}).textContent(), 'Maritime Link');
+  const tabColors = await network.getByRole('tab').evaluateAll(tabs =>
+    tabs.map(tab => [tab.getAttribute('aria-selected'), getComputedStyle(tab).backgroundColor]));
+  for (const [selected, fill] of tabColors) {
+    assert.equal(fill === 'rgb(242, 202, 69)', selected === 'true', 'Only the selected study tab has a yellow fill');
+  }
   assert.match(await network.getByRole('tabpanel').textContent(), /180 km subsea/);
   const svg = network.locator('svg');
   // The Northern Peninsula is well clear of the other link and the station.
