@@ -59,9 +59,23 @@ figcaption{font-size:.84rem;line-height:1.7}.report-table-wrap{margin-block:2rem
 
 /* Static city blocks with continuous traffic; the content column stays quiet. */
 body{isolation:isolate}
-.ambient-map{--map-content-edge:max(clamp(1rem,3vw,3.5rem),calc((100vw - var(--page))/2));position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:var(--accent);opacity:.32;
- -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--map-content-edge)/2),rgba(0,0,0,.025) var(--map-content-edge),rgba(0,0,0,.015) 50%,rgba(0,0,0,.025) calc(100% - var(--map-content-edge)),#000 calc(100% - var(--map-content-edge)/2),#000 100%);
- mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--map-content-edge)/2),rgba(0,0,0,.025) var(--map-content-edge),rgba(0,0,0,.015) 50%,rgba(0,0,0,.025) calc(100% - var(--map-content-edge)),#000 calc(100% - var(--map-content-edge)/2),#000 100%)}
+.ambient-map {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  color: var(--accent); opacity: .18;
+  --map-mask: linear-gradient(90deg, #000 0%, #000 5%, rgba(0,0,0,.76) 12%, rgba(0,0,0,.23) 26%,
+    rgba(0,0,0,.08) 42%, rgba(0,0,0,.08) 58%, rgba(0,0,0,.23) 74%, rgba(0,0,0,.76) 88%, #000 95%);
+}
+@supports ((mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent))) {
+  .ambient-map { opacity: .66; -webkit-mask-image: var(--map-mask); mask-image: var(--map-mask); }
+}
+.ambient-map-base { opacity: .29; }
+@media (min-width: 55rem) {
+  .report-page .ambient-map {
+    --edge: max(12%, calc((100% - var(--report-width)) / 2));
+    --map-mask: linear-gradient(90deg, #000, rgba(0,0,0,.75) 8%, rgba(0,0,0,.10) var(--edge),
+      transparent 43%, transparent 57%, rgba(0,0,0,.10) calc(100% - var(--edge)), rgba(0,0,0,.75) 92%, #000);
+  }
+}
 .ambient-map svg{position:absolute;inset:-50px;width:calc(100% + 100px);height:calc(100% + 100px);stroke:currentColor;stroke-width:1}
 .ambient-map-grid{opacity:.38}.ambient-map-routes{opacity:.55;stroke-width:1.4}
 .ambient-map-blocks{opacity:.23;fill:currentColor;fill-opacity:.65;stroke:currentColor;stroke-width:.5}
@@ -75,30 +89,30 @@ body{isolation:isolate}
 
 /* Small, saturated points with a tight same-colour glow. */
 .ambient-map-agents {
-  --dot-amber: #d94a00;
-  --dot-violet: #762cda;
-  --dot-teal: #008c6e;
-  --dot-blue: #005de0;
+  --dot-amber: #c65929;
+  --dot-violet: #8f5396;
+  --dot-teal: #0b866a;
+  --dot-blue: #3277a4;
 }
 :root[data-theme="dark"] .ambient-map-agents {
-  --dot-amber: #ff8037;
-  --dot-violet: #bc7bff;
-  --dot-teal: #35ffd1;
-  --dot-blue: #52a8ff;
+  --dot-amber: #ffc175;
+  --dot-violet: #d197d9;
+  --dot-teal: #70d9be;
+  --dot-blue: #80bbeb;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .ambient-map-agents {
-    --dot-amber: #ff8037;
-    --dot-violet: #bc7bff;
-    --dot-teal: #35ffd1;
-    --dot-blue: #52a8ff;
+    --dot-amber: #ffc175;
+    --dot-violet: #d197d9;
+    --dot-teal: #70d9be;
+    --dot-blue: #80bbeb;
   }
 }
 .ambient-map-agent {
   fill: currentColor;
   stroke: currentColor;
   stroke-width: .65;
-  filter: drop-shadow(0 0 1.1px currentColor);
+  paint-order: stroke fill;
 }
 .ambient-map-agents[hidden] { display: none; }
 
@@ -106,18 +120,8 @@ body{isolation:isolate}
   :root { --gutter: clamp(.95rem, 4.25vw, 1.5rem); }
 
   .ambient-map {
-    --phone-map-mask: linear-gradient(90deg,
-      #000 0%, #000 calc(var(--gutter) * .55),
-      rgb(0 0 0 / .18) var(--gutter),
-      rgb(0 0 0 / .055) calc(var(--gutter) + 1rem),
-      rgb(0 0 0 / .018) calc(var(--gutter) + 2.5rem),
-      rgb(0 0 0 / .018) calc(100% - var(--gutter) - 2.5rem),
-      rgb(0 0 0 / .055) calc(100% - var(--gutter) - 1rem),
-      rgb(0 0 0 / .18) calc(100% - var(--gutter)),
-      #000 calc(100% - var(--gutter) * .55), #000 100%);
-    -webkit-mask-image: var(--phone-map-mask);
-    mask-image: var(--phone-map-mask);
-    opacity: .55;
+    --map-mask: linear-gradient(90deg, #000 5%, rgba(0,0,0,.83) 13%, rgba(0,0,0,.28) 23%,
+      rgba(0,0,0,.09) 37%, rgba(0,0,0,.09) 63%, rgba(0,0,0,.28) 77%, rgba(0,0,0,.83) 87%, #000 95%);
   }
   .ambient-map svg { inset: 0; width: 100%; height: 100%; }
   .ambient-map-agent { stroke-width: .95; }
@@ -199,7 +203,7 @@ figcaption { max-width: 85ch; }
   .report-figure { margin-block: 1.5rem 2.2rem; }
   .report-download { gap: .8rem; }
   .report-download .button { width: 100%; }
-  .ambient-map { bottom: auto; height: 100lvh; }
+  .ambient-map { bottom: auto; height: 100vh; height: 100lvh; }
   .search-dialog { padding: 1rem; margin-top: max(1rem,env(safe-area-inset-top)); }
   .search-heading h2 { font-size: 1.2rem; }
   .search-results a { align-items: start; flex-direction: column; gap: .2rem; padding: .8rem .4rem; }

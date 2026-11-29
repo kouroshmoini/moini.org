@@ -1,6 +1,7 @@
 /* Optional motion preference; decoration remains static without animation support. */
 (() => {
   const button = document.querySelector('.ambient-map-toggle');
+  const sceneButton = document.querySelector('.street-playback');
   const layer = document.querySelector('.ambient-map-agents');
   if (!button || !layer) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,6 +12,7 @@
   const agents = [];
   const between = (min, max) => min + Math.random() * (max - min);
   const pick = values => values[Math.floor(Math.random() * values.length)];
+  let seeding = false;
   let timer;
   let frame;
   let previousTime;
@@ -34,8 +36,9 @@
 
     const {width, height} = svg.getBoundingClientRect();
     if (width <= 0 || height <= 0) return;
-    // Fit the two side streets to the width, then frame the height at the same scale.
-    const mapWidth = 660;
+    // Align the two outer lanes with the phone gutters so traffic remains visible beside images.
+    const gutterLane = Math.min(12, width * .022);
+    const mapWidth = 400 / (1 - 2 * gutterLane / width);
     const mapHeight = mapWidth * height / width;
     setFrame(`${740 - mapWidth / 2} ${(1000 - mapHeight) / 2} ${mapWidth} ${mapHeight}`, 'xMidYMid meet');
   }
@@ -44,7 +47,7 @@
     if (agents.length >= maxAgents) return;
     const dot = document.createElementNS(svg.namespaceURI, 'circle');
     dot.classList.add('ambient-map-agent', car ? 'ambient-car' : 'ambient-person');
-    dot.setAttribute('r', car ? '3.8' : '2');
+    dot.setAttribute('r', car ? '3.5' : '2.1');
     dot.style.color = 'var(--dot-' + colour + ')';
     dot.style.opacity = '0';
     layer.append(dot);
@@ -55,7 +58,12 @@
       const departure = car && length < 35 ? 9 : speed;
       return {fromX, fromY, x, y, length, speed: releaseAt && index === 0 ? 14 : departure};
     }).filter(segment => segment.length > 0);
-    agents.push({dot, segments, index: 0, distance: 0, age: 0, startsAt: time + delay, releaseAt});
+    if (!segments.length) { dot.remove(); return; }
+    // On first paint, some trips are already underway along each street.
+    let distance = seeding ? segments.reduce((sum, part) => sum + part.length, 0) * between(.08, .9) : 0;
+    let index = 0;
+    while (distance >= segments[index].length) distance -= segments[index++].length;
+    agents.push({dot, segments, index, distance, age: seeding ? 1 : 0, startsAt: time + (seeding ? 0 : delay), releaseAt});
   }
 
   function frontage(column, row, side, car) {
@@ -170,7 +178,7 @@
     if (time >= nextQueue && spawnQueue()) {
       nextQueue = time + between(13, 24);
     }
-    const limit = compact.matches ? 48 : 76;
+    const limit = compact.matches ? 42 : 64;
     if (agents.length < limit) spawnEdgeTraffic();
     const count = Math.floor(between(1, 3));
     for (let i = 0; i < count && agents.length < limit; i++) spawnTrip(Math.random() < .45);
@@ -217,10 +225,12 @@
     layer.toggleAttribute('hidden', reduced.matches);
     if (paused || reduced.matches || document.hidden || document.documentElement.classList.contains('modal-open')) return;
     if (!agents.length) {
-      for (let i = 0; i < 14; i++) {
+      seeding = true;
+      for (let i = 0; i < (compact.matches ? 10 : 14); i++) {
         spawnEdgeTraffic();
         if (i % 2 === 0) spawnTrip(Math.random() < .45);
       }
+      seeding = false;
     }
     spawn();
     frame = requestAnimationFrame(draw);
@@ -230,10 +240,15 @@
   function render() {
     document.documentElement.classList.toggle('background-motion-paused', paused);
     button.setAttribute('aria-pressed', String(paused));
+    if (sceneButton) sceneButton.setAttribute('aria-label', paused ? 'Resume motion' : 'Pause motion');
     syncMotion();
     button.textContent = paused ? 'Resume background motion' : 'Pause background motion';
   }
-  compact.addEventListener('change', () => {
+  function onPreferenceChange(query, handler) {
+    if (query.addEventListener) query.addEventListener('change', handler);
+    else query.addListener(handler);
+  }
+  onPreferenceChange(compact, () => {
     frameMap();
     agents.splice(0).forEach(agent => agent.dot.remove());
     syncMotion();
@@ -247,14 +262,27 @@
   } else {
     window.addEventListener('resize', frameMap);
   }
-  reduced.addEventListener('change', syncMotion);
+  onPreferenceChange(reduced, syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
   document.addEventListener('portfolio:modal-change', syncMotion);
   addEventListener('pagehide', () => { clearTimeout(timer); cancelAnimationFrame(frame); });
   addEventListener('pageshow', syncMotion);
-  render(); button.hidden = false;
-  button.addEventListener('click', () => {
+  render();
+  document.documentElement.classList.add('motion-ready');
+  button.hidden = false;
+  if (sceneButton) {
+    sceneButton.hidden = false;
+    sceneButton.addEventListener('click', toggleMotion);
+    if ('IntersectionObserver' in window) {
+      const scene = sceneButton.parentElement;
+      new IntersectionObserver(([entry]) => {
+        scene.classList.toggle('street-offscreen', !entry.isIntersecting);
+      }).observe(scene);
+    }
+  }
+  button.addEventListener('click', toggleMotion);
+  function toggleMotion() {
     paused = !paused; render();
     try { localStorage.setItem('background-motion', paused ? 'paused' : 'running'); } catch {}
-  });
+  }
 })();

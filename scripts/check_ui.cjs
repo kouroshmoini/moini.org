@@ -23,7 +23,9 @@ const sizes = [
   {name:'full-hd',width:1920,height:1080,minPageWidth:1700,minReportWidth:1200},
   {name:'wide',width:2560,height:1440,minPageWidth:2050,minReportWidth:1300},
   {name:'tablet',width:768,height:1024},
+  {name:'small-phone',width:320,height:568},
   {name:'iphone-se',width:375,height:667},
+  {name:'android-size',width:412,height:915},
   {name:'iphone',width:390,height:844},
   {name:'iphone-large',width:430,height:932},
   {name:'landscape',width:844,height:390}
@@ -69,22 +71,20 @@ function corridorIsMoving() {
 
             }
             if (i === 0) {
-              const toggle = page.getByRole('checkbox', {name:'Night view'});
-              const sky = page.locator('.street-sky');
-              const daylight = await sky.evaluate(el => getComputedStyle(el).fill);
-              await toggle.check();
-              await page.waitForFunction(color => getComputedStyle(document.querySelector('.street-sky')).fill !== color, daylight);
-              await toggle.uncheck();
+              const night = page.locator('.street-night').first();
+              await night.waitFor({state:'attached'});
+              const clockTime = await night.evaluate(el => el.getAnimations()[0].currentTime);
+              await page.waitForFunction(start => document.querySelector('.street-night').getAnimations()[0].currentTime > start, clockTime);
               assert.ok((await page.locator('.street-home').boundingBox()).y < (await page.locator('.post-gallery').boundingBox()).y);
             }
             const fonts = await page.evaluate(async () => {
               await document.fonts.ready;
-              return [document.body, document.querySelector('h1')].map(el => {
+              return [document.body, document.querySelector('h1'), document.querySelector('.wordmark-name')].map(el => {
                 const family = getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
                 return [...document.fonts].some(face => face.family.replace(/["']/g, '') === family && face.status === 'loaded') ? family : '';
               });
             });
-            assert.deepEqual(fonts, ['Nunito', 'Bricolage Grotesque']);
+            assert.deepEqual(fonts, ['Source Sans 3', 'Young Serif', 'Young Serif']);
             if (i >= 3) {
               const figures = await page.locator('.post-hero img, .report-content > .report-figure img, .post-uniform-figures .report-figure img, .corridor-film-poster').all();
               const prose = await page.locator('.report-content > p').first().boundingBox();
@@ -121,6 +121,12 @@ function corridorIsMoving() {
             }));
             assert.equal(planes.length, 1);
             assert.ok(Math.abs(planes[0][0] - planes[0][1]) < .001, 'City dots must remain circular');
+            if (i === 0 && size.width <= 430) {
+              const [scale, , offset] = planes[0];
+              const content = await page.locator('main').boundingBox();
+              assert.ok(540 * scale + offset < content.x, 'The left lane fits in the phone gutter');
+              assert.ok(940 * scale + offset > content.x + content.width, 'The right lane fits in the phone gutter');
+            }
             if(size.name==='iphone' || size.name==='desktop') {
               await page.screenshot({path:'ui-checks/'+name+'-'+size.name+'-'+theme+'-'+i+'.png'});
             }
@@ -245,32 +251,61 @@ function corridorIsMoving() {
       const positions = () => traffic.evaluateAll(items => items.map(el => getComputedStyle(el).transform));
       const initial = await positions();
       await page.waitForFunction(previous => [...document.querySelectorAll('.street-traveller')].every((el, i) => getComputedStyle(el).transform !== previous[i]), initial);
-      const pause = page.getByRole('button', {name:'Pause background motion'});
-      await pause.click();
+      const scenePause = page.getByRole('button', {name:'Pause motion', exact:true});
+      await scenePause.focus();
+      await page.keyboard.press('Enter');
+      const footerResume = page.getByRole('button', {name:'Resume background motion'});
+      assert.equal(await footerResume.getAttribute('aria-pressed'), 'true');
       assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationPlayState === 'paused')));
-
-      // Sample the stance phase in SVG units. A sliding foot can look like skating even when the legs move.
-      const stance = await page.locator('.walker-1').evaluate(async walker => {
-        const shoe = walker.querySelector('.near-leg .walker-shoe');
-        const cycle = shoe.getAnimations()[0].effect.getTiming().duration;
-        const animations = walker.getAnimations({subtree:true});
-        async function sample(phase) {
-          for (const animation of animations) {
-            const timing = animation.effect.getTiming();
-            animation.currentTime = (animation.effect.target === walker ? 16000 : 0) + timing.delay + cycle * (1 + phase);
-          }
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          const toScene = walker.ownerSVGElement.getScreenCTM().inverse().multiply(shoe.getScreenCTM());
-          return new DOMPoint(0, 1.4).matrixTransform(toScene);
-        }
-        const plant = await sample(.12), transfer = await sample(.40), swing = await sample(.78);
-        return {plant:[plant.x,plant.y], transfer:[transfer.x,transfer.y], swing:[swing.x,swing.y], drift:Math.hypot(plant.x-transfer.x, plant.y-transfer.y), lift:plant.y-swing.y};
+      const phases = await page.locator('.street-scene').evaluate(scene => {
+        const layers = ['.street-sunset', '.street-night', '.street-lights'].map(selector => scene.querySelector(selector));
+        return [0, .32, .4, .58, .83, 1].map(phase => layers.map(layer => {
+          const clock = layer.getAnimations()[0];
+          const {delay, duration} = clock.effect.getTiming();
+          clock.currentTime = delay + (1 + phase) * duration;
+          return Number(getComputedStyle(layer).opacity);
+        }));
       });
-      assert.ok(stance.drift < .55, 'The planted shoe stays on one spot on the sidewalk '+JSON.stringify(stance));
-      assert.ok(stance.lift > 1.6, 'The swinging shoe clears the sidewalk '+JSON.stringify(stance));
-      await page.getByRole('button', {name:'Resume background motion'}).click();
+      assert.deepEqual(phases[0], [0,0,0], 'A daylight frame');
+      assert.ok(phases[1][0] > .95 && phases[2][1] > .25 && phases[2][1] < .95, 'Dusk blends gradually into night');
+      assert.ok(phases[3][1] > .95 && phases[3][2] > .9, 'The night sky and lamps appear together');
+      assert.ok(phases[4][0] > .7, 'Dawn returns before the loop closes');
+      assert.deepEqual(phases[5], phases[0]);
+      // Sample the stance phase in SVG units. A sliding foot can look like skating even when the legs move.
+      for (const walker of await page.locator('.street-walker').all()) {
+        const stance = await walker.evaluate(async walker => {
+          const shoe = walker.querySelector('.near-leg .walker-shoe');
+          const cycle = shoe.getAnimations()[0].effect.getTiming().duration;
+          const animations = walker.getAnimations({subtree:true});
+          async function sample(phase) {
+            for (const animation of animations) {
+              const timing = animation.effect.getTiming();
+              // Stay mid-route even when a walker's initial stagger exceeds half its trip.
+              const tripTime = animation.effect.target === walker ? 1.4 * timing.duration : 0;
+              animation.currentTime = tripTime + timing.delay + cycle * (1 + phase);
+            }
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const toScene = walker.ownerSVGElement.getScreenCTM().inverse().multiply(shoe.getScreenCTM());
+            return new DOMPoint(0, 1.4).matrixTransform(toScene);
+          }
+          const plant = await sample(.12), transfer = await sample(.40), swing = await sample(.78);
+          return {plant:[plant.x,plant.y], transfer:[transfer.x,transfer.y], swing:[swing.x,swing.y], drift:Math.hypot(plant.x-transfer.x, plant.y-transfer.y), lift:plant.y-swing.y};
+        });
+        assert.ok(stance.drift < .55, 'The planted shoe stays on one spot on the sidewalk '+JSON.stringify(stance));
+        assert.ok(stance.lift > 1.6, 'The swinging shoe clears the sidewalk '+JSON.stringify(stance));
+      }
+      await footerResume.click();
+      await scenePause.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('.street-night').getAnimations()[0].playState === 'running');
+      const dots = await page.locator('.ambient-map-agents').evaluateHandle(layer =>
+        [...layer.children].filter(el => Number(el.style.opacity) > .5).map(el => [el, el.getAttribute('cx'), el.getAttribute('cy')]));
+      await page.waitForFunction(points => points.some(([el,x,y]) =>
+        el.isConnected && (el.getAttribute('cx') !== x || el.getAttribute('cy') !== y)), dots);
+      await dots.dispose();
       await page.emulateMedia({reducedMotion:'reduce'});
       assert.ok(await traffic.evaluateAll(items => items.every(el => getComputedStyle(el).animationName === 'none')));
+      assert.equal(await page.locator('.street-night').first().evaluate(el => el.getAnimations().length), 0);
+      assert.equal(await scenePause.isVisible(), false);
       await page.emulateMedia({reducedMotion:'no-preference'});
       await page.goto(base + '/about/');
       await page.emulateMedia({media:'print'});

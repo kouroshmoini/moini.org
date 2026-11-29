@@ -41,18 +41,18 @@
 
     <meta name="site-baseurl" content="{{ site.baseurl | default: '' }}" />
 
-    <link rel="preload" href="{{ '/assets/fonts/nunito-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=portfolio-20261125" />
+    <link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/young-serif-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=type-20261129" />
     <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=polish-20261117" />
     {% if page.stylesheet %}
-      <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}?v=reading-layout-1" />
+      <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}?v=street-light-2" />
     {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/refinement.css' | relative_url }}?v=fluid-layout-1">
+    <link rel="stylesheet" href="{{ '/assets/css/refinement.css' | relative_url }}?v=map-20261129">
     <link rel="stylesheet" href="{{ '/assets/css/viewer.css' | relative_url }}?v=single-1">
     <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}?v=polish-20261117">
-    <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}?v=portfolio-20261125">
-    <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=street-scene-1">
+    <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}?v=type-20261129">
+    <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=street-20261129">
   </head>
 
   <body{% if page.layout == 'post' %} class="report-page"{% endif %}>
@@ -71,7 +71,7 @@
           <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
           <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Portfolio</a>
           <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>Résumé</a>
-          <a class="nav-contact" href="{{ site.linkedin_url }}">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href="{{ site.linkedin_url }}">LinkedIn {% include link-arrow.html %}</a>
         </nav>
         <div class="header-tools">
           <button class="icon-button search-trigger" id="openSearch" type="button" aria-label="Search site" title="Search site" hidden><span aria-hidden="true"></span></button>
@@ -97,7 +97,7 @@
           <a class="footer-name" href="{{ '/' | relative_url }}">Kourosh Moini</a>
         </div>
         <div class="footer-end">
-          <a class="text-link" href="{{ site.linkedin_url }}">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ site.linkedin_url }}">Connect on LinkedIn {% include link-arrow.html %}</a>
           <button class="ambient-map-toggle" type="button" aria-pressed="false" hidden>Pause background motion</button>
           <small>© {{ "now" | date: "%Y" }} Kourosh Moini</small>
         </div>
@@ -124,12 +124,12 @@
       <span class="viewer-status" role="status"></span>
     </dialog>
 
-    <script src="{{ '/assets/js/ambient-map.js' | relative_url }}?v=map-restored-1" defer></script>
-    <script src="{{ '/assets/js/navigation.js' | relative_url }}?v=portfolio-20261125" defer></script>
+    <script src="{{ '/assets/js/ambient-map.js' | relative_url }}?v=map-20261129" defer></script>
+    <script src="{{ '/assets/js/navigation.js' | relative_url }}?v=type-20261129" defer></script>
     <script src="{{ '/assets/js/projects.js' | relative_url }}?v=responsive-corridor-1" defer></script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v=polish-20261117" defer></script>
     <script src="{{ '/assets/js/search.js' | relative_url }}?v=polish-20261117" defer></script>
-    <script src="{{ '/assets/js/motion.js' | relative_url }}?v=portfolio-20261125" defer></script>
+    <script src="{{ '/assets/js/motion.js' | relative_url }}?v=type-20261129" defer></script>
     <script src="{{ '/assets/js/report.js' | relative_url }}?v=essay-1" defer></script>
     {% if jekyll.environment == 'production' and site.analytics.goatcounter_code and site.analytics.goatcounter_code != empty and page.noindex != true %}
       <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=polish-20261117" data-goatcounter-code="{{ site.analytics.goatcounter_code | escape }}" defer></script>
