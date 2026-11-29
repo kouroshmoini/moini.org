@@ -1,0 +1,5 @@
+<div class="study-tabs" role="tablist" aria-label="{{ include.label | escape }}" hidden>
+  {% for item in include.items %}
+  <button type="button" role="tab" data-view="{{ item.key }}" id="{{ include.id }}-tab-{{ item.key }}" aria-controls="{{ include.id }}-{{ item.key }}" aria-selected="false">{{ item.label | escape }}</button>
+  {% endfor %}
+</div>

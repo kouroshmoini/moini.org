@@ -75,6 +75,8 @@ The vision is a district where housing, employment, public space, and everyday s
 
 The team proposed a tunnel segment on Viau to manage steep sections and limit disruption at the surface. This connects terrain analysis to a planning decision: where the alignment should run, and where surface infrastructure may be difficult to accommodate.
 
+{% include hochelaga-grade.html %}
+
 {% include figure.html src="/assets/uploads/revitalizing-hochelaga-maisonneuve/SlopeMap.jpeg" alt="Slope analysis map comparing Viau and L'Assomption corridors." caption="Mapped terrain conditions used to compare the two corridors." %}
 
 {% include comparison.html id="slope-profiles" title="What the slopes reveal" items=site.data.hochelaga.slopes %}
@@ -110,6 +112,8 @@ The land-use plan combines a predominantly residential district with mixed-use, 
 ## Building heights
 
 The proposed height strategy ranges from **3–4 storeys for residential buildings** to **5–6 storeys for mixed-use buildings**, with **11–12-storey buildings** at selected edges near green spaces. The report describes a land-use mix of 64% residential, 21% mixed-use, 7% institutional, 5% industrial, and 3% commercial.
+
+{% include hochelaga-heights.html %}
 
 {% include figure.html src="/assets/uploads/revitalizing-hochelaga-maisonneuve/Building_h.jpg" alt="Map of proposed building heights across the redevelopment site." caption="Proposed building heights and their spatial distribution." %}
 

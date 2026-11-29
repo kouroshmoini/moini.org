@@ -1,0 +1,15 @@
+{% assign checks = site.data.planning_figures.market %}
+<section id="market-pilot" class="study-plate market-plate" data-comparison aria-labelledby="market-pilot-title">
+  <h3 id="market-pilot-title">A field check for the proposed night market</h3>
+  {% include study-tabs.html id="pilot-check" label="Night-market field checks" items=checks %}
+  <div class="study-columns">
+    <div class="market-frame">
+      <img src="{{ '/assets/uploads/chinatown-gateway/night-market.jpg' | relative_url }}" width="1280" height="575" alt="In the market concept, a red painted route passes benches and the service side of a food truck." loading="lazy">
+      <span class="market-pin pin-route" data-pick="route" aria-hidden="true">1</span>
+      <span class="market-pin pin-seating" data-pick="seating" aria-hidden="true">2</span>
+      <span class="market-pin pin-service" data-pick="service" aria-hidden="true">3</span>
+    </div>
+    <div class="study-notes">{% include study-notes.html id="pilot-check" items=checks %}</div>
+  </div>
+  <p class="study-source">Concept illustration from the Chinatown Gateway study. The numbered locations identify questions for a future pilot.</p>
+</section>

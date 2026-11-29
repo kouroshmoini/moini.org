@@ -30,7 +30,7 @@ This paper uses Muskrat Falls to examine how cost estimates, financing, and gove
 
 ## Project network
 
-The generating station and transmission links work as a regional system. The generating station is in Labrador. The Labrador–Island Link brings electricity to Newfoundland’s grid, and the Maritime Link connects Newfoundland to Nova Scotia. The diagram follows the sequence shown in Appendix A.
+The generating station and transmission links work as a regional system. The generating station is in Labrador. The Labrador–Island Link brings electricity to Newfoundland’s grid, and the Maritime Link connects Newfoundland to Nova Scotia. The two links meet the island grid in different places.
 
 {% include muskrat-network.html %}
 
@@ -38,7 +38,7 @@ The paper places construction’s start in **2013** and first generation in **Se
 
 ## Cost and financing
 
-The 2012 sanction estimate for Muskrat Falls and its associated Nalcor-led transmission assets was **$7.4 billion**, including financing. The 2020 inquiry estimated **$12.7 billion** for that same project scope, about **72% above** the sanction estimate. The **$14.45 billion** figure uses a wider scope that also includes Emera’s Maritime Link. The two views below explain the difference.
+The 2012 sanction estimate for Muskrat Falls and its associated Nalcor-led transmission assets was **$7.4 billion**, including financing. The 2020 inquiry estimated **$12.7 billion** for that same project scope, about **72% above** the sanction estimate. The **$14.45 billion** figure uses a wider scope that also includes Emera’s Maritime Link.
 
 {% include muskrat-costs.html %}
 

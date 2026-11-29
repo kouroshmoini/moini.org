@@ -1,0 +1,8 @@
+{% for item in include.items %}
+<div class="study-note" id="{{ include.id }}-{{ item.key }}">
+  <p class="study-note-key">{{ item.label | escape }}</p>
+  {% if item.value %}<p class="study-value">{{ item.value | escape }}</p>{% endif %}
+  <h4>{{ item.heading | escape }}</h4>
+  <p>{{ item.detail | escape }}</p>
+</div>
+{% endfor %}

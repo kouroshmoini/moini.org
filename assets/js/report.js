@@ -3,7 +3,9 @@
   document.querySelectorAll('[data-comparison]').forEach(root => {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const picks = [...root.querySelectorAll('[data-pick]')];
     function select(index, focus = false) {
+      if (tabs[index].dataset.view) root.dataset.active = tabs[index].dataset.view;
       tabs.forEach((tab,i) => {tab.setAttribute('aria-selected', String(i===index)); tab.tabIndex = i===index ? 0 : -1; panels[i].hidden = i!==index;});
       if (focus) tabs[index].focus();
     }
@@ -18,6 +20,10 @@
         if(event.key==='End') next=tabs.length-1;
         if(next!==undefined){event.preventDefault();select(next,true);}
       });
+    });
+    picks.forEach(pick => {
+      const index = tabs.findIndex(tab => tab.dataset.view === pick.dataset.pick);
+      if (index !== -1) pick.addEventListener('click', () => select(index));
     });
     let touchStart;
     root.addEventListener('touchstart', event => {
