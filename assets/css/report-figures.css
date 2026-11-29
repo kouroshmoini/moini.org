@@ -154,10 +154,13 @@
 }
 @media (max-width: 35rem) {
   .study-tabs button { padding-inline: .65rem; font-size: .94rem; }
-  .network-region { font-size: 21px; }
-  .network-place { font-size: 18px; }
+  .network-region { font-size: 24px; }
+  .network-place { font-size: 22px; }
+  .network-water { font-size: 19px; }
+  .network-line { stroke-width: 4; }
+  .network-casing { stroke-width: 6.7; }
   .chart-label { font-size: 19px; }
-  .network-inset { font-size: 17px; }
+  .network-inset { font-size: 19px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .network-plate[data-active="labrador-link"] .trace-lil { animation: draw-corridor .9s ease-out; }
