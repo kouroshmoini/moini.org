@@ -66,9 +66,9 @@ body{isolation:isolate}
     rgba(0,0,0,.08) 42%, rgba(0,0,0,.08) 58%, rgba(0,0,0,.23) 74%, rgba(0,0,0,.76) 88%, #000 95%);
 }
 @supports ((mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent))) {
-  .ambient-map { opacity: .78; -webkit-mask-image: var(--map-mask); mask-image: var(--map-mask); }
+  .ambient-map { opacity: .66; -webkit-mask-image: var(--map-mask); mask-image: var(--map-mask); }
 }
-.ambient-map-base { opacity: .38; }
+.ambient-map-base { opacity: .29; }
 @media (min-width: 55rem) {
   .report-page .ambient-map {
     --edge: max(12%, calc((100% - var(--report-width)) / 2));

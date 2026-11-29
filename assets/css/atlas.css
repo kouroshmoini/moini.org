@@ -26,6 +26,13 @@ h1, h2 { line-height: 1.13; }
 .street-home {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);align-items:center;gap:clamp(2rem,4vw,6rem);padding-block:clamp(1rem,3vw,4rem);}
 .street-intro h1 { font-size: clamp(3rem, 5.35vw, 6.8rem); line-height: 1.04; letter-spacing: -.04em; }
 .street-intro p { max-width: 37ch; margin: 1.2rem 0 .8rem; font-size: clamp(1.125rem, 1.4vw, 1.45rem); line-height: 1.55; text-align: start; }
+/* Let the street map show in the gutters and the gaps between posts while
+   keeping passing dots clear of the introduction and the post summaries. */
+.street-intro, .entry-copy { position: relative; isolation: isolate; }
+.street-intro::before, .entry-copy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg); box-shadow: 0 0 .85rem .4rem var(--bg); opacity: .92;
+}
 .street-exhibit { position: relative; isolation: isolate; overflow: hidden; border-radius: .75rem; background: #88bfd0; }
 .street-scene { display: block; width: 100%; height: auto; }
 @media(max-width:52rem){.street-home{grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:.5rem;}.street-intro p{max-width:48ch;}.street-exhibit{margin-top:.25rem;}}

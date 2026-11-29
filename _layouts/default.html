@@ -71,7 +71,7 @@
           <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
           <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="page"{% endif %}>Portfolio</a>
           <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>Résumé</a>
-          <a class="nav-contact" href="{{ site.linkedin_url }}">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href="{{ site.linkedin_url }}">LinkedIn {% include link-arrow.html %}</a>
         </nav>
         <div class="header-tools">
           <button class="icon-button search-trigger" id="openSearch" type="button" aria-label="Search site" title="Search site" hidden><span aria-hidden="true"></span></button>
@@ -97,7 +97,7 @@
           <a class="footer-name" href="{{ '/' | relative_url }}">Kourosh Moini</a>
         </div>
         <div class="footer-end">
-          <a class="text-link" href="{{ site.linkedin_url }}">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ site.linkedin_url }}">Connect on LinkedIn {% include link-arrow.html %}</a>
           <button class="ambient-map-toggle" type="button" aria-pressed="false" hidden>Pause background motion</button>
           <small>© {{ "now" | date: "%Y" }} Kourosh Moini</small>
         </div>
