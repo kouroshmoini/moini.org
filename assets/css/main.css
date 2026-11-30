@@ -18,8 +18,8 @@
   --bg:#f5f7f2; --panel:#e9eee5; --card:#fff; --text:#252522;
   --muted:#57564f; --accent:#2d6a50; --solid:#234e3e; --solid-ink:#fff; --border:#cfdacf;
   --yellow: #f2ca45; --yellow-ink: #29251b; --gold-text: #775500;
-  --control-corners: .38rem 1.05rem .38rem 1.05rem;
-  --control-edge: inset 0 -2px 0 rgb(54 42 11 / 22%);
+  --control-corners: .625rem;
+  --control-edge: inset 0 0 0 1px rgb(54 42 11 / 14%);
   --sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
   --display: "Bricolage Grotesque", var(--sans);
   --mono: var(--sans);
