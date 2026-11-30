@@ -120,6 +120,13 @@ async function checkPlanningFigures(page, base) {
             assert.ok([200,304].includes(response.status()), 'Page must load or validate its cached content');
             await page.locator('h1').waitFor();
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),true,name+' '+size.name+' '+routes[i]+' overflow');
+            const readingSurface = await page.locator('main').evaluate(main => {
+              const backing = getComputedStyle(main, '::before');
+              const column = main.querySelector(':scope > .post, :scope > .about-page') || main;
+              return backing.backgroundColor === getComputedStyle(document.body).backgroundColor &&
+                Math.abs(parseFloat(backing.width) - column.getBoundingClientRect().width) < 1;
+            });
+            assert.ok(readingSurface, 'Keep moving dots outside the reading column on ' + routes[i]);
             const surface = await page.locator('body').boundingBox();
             const wordmark = page.locator('.wordmark-name');
             assert.ok(await wordmark.evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 20));
