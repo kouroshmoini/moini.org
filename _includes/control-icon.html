@@ -1,0 +1,10 @@
+<svg class="control-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {% case include.name %}
+  {% when 'posts' %}<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/>
+  {% when 'document' %}<path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 13h7m-7 4h5"/>
+  {% when 'expand' %}<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+  {% when 'print' %}<path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7zM16 11h1"/>
+  {% when 'copy' %}<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+  {% when 'search' %}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>
+  {% endcase %}
+</svg>

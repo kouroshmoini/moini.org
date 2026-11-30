@@ -43,8 +43,8 @@
 
     <link rel="preload" href="{{ '/assets/fonts/dm-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=header-spacing-1" />
-    <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=sunflower-type-1" />
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=controls-2" />
+    <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=controls-2" />
     {% if page.stylesheet %}
       <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}?v=gold-type-2" />
     {% endif %}
@@ -52,8 +52,8 @@
     <link rel="stylesheet" href="{{ '/assets/css/viewer.css' | relative_url }}?v=gold-type-2">
     <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}?v=yellow-controls-1">
     <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}?v=header-spacing-1">
-    <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=gold-type-2">
-    {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/report-figures.css' | relative_url }}?v=gold-type-2">{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/atlas.css' | relative_url }}?v=controls-2">
+    {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/report-figures.css' | relative_url }}?v=controls-2">{% endif %}
   </head>
 
   <body{% if page.layout == 'post' %} class="report-page"{% endif %}>
@@ -75,7 +75,7 @@
           <a class="nav-contact" href="{{ site.linkedin_url }}">LinkedIn {% include link-arrow.html %}</a>
         </nav>
         <div class="header-tools">
-          <button class="icon-button search-trigger" id="openSearch" type="button" aria-label="Search site" title="Search site" hidden><span aria-hidden="true"></span></button>
+          <button class="icon-button search-trigger" id="openSearch" type="button" aria-label="Search site" title="Search site (Ctrl or ⌘ K)" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog" aria-controls="siteSearch" hidden>{% include control-icon.html name="search" %}</button>
           <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme" hidden>
             <svg class="theme-icon" data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
               <circle cx="12" cy="12" r="4"/>
@@ -129,7 +129,7 @@
     <script src="{{ '/assets/js/navigation.js' | relative_url }}?v=type-20261129" defer></script>
     <script src="{{ '/assets/js/projects.js' | relative_url }}?v=pinned-photo-1" defer></script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v=polish-20261117" defer></script>
-    <script src="{{ '/assets/js/search.js' | relative_url }}?v=polish-20261117" defer></script>
+    <script src="{{ '/assets/js/search.js' | relative_url }}?v=controls-2" defer></script>
     <script src="{{ '/assets/js/motion.js' | relative_url }}?v=type-20261129" defer></script>
     <script src="{{ '/assets/js/report.js' | relative_url }}?v=studies-1" defer></script>
     {% if jekyll.environment == 'production' and site.analytics.goatcounter_code and site.analytics.goatcounter_code != empty and page.noindex != true %}

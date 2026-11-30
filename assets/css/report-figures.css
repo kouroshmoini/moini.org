@@ -29,13 +29,17 @@
   }
 }
 .study-plate h3 { margin: 0 0 .9rem; color: var(--gold-text); font: 650 clamp(1.32rem, 1.02rem + 1vw, 2rem)/1.24 var(--display); }
-.study-tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; }
+.study-tabs {
+  display: flex; flex-wrap: wrap; gap: .25rem; width: fit-content; max-width: 100%;
+  margin: 0 0 1rem; padding: .25rem; border: 1px solid var(--border);
+  border-radius: calc(var(--control-corners) + .25rem); background: var(--panel);
+}
 .study-tabs button {
-  min-height: 44px; padding: .4rem .9rem; border: 1px solid var(--border); border-radius: var(--control-corners);
-  color: var(--text); background: var(--card); font: 600 1rem/1.22 var(--display); cursor: pointer;
+  min-height: 44px; padding: .4rem .9rem; border: 1px solid transparent; border-radius: var(--control-corners);
+  color: var(--text); background: transparent; font: 600 1rem/1.22 var(--display); cursor: pointer;
 }
 .study-tabs button[aria-selected="true"] { color: var(--yellow-ink); background: var(--yellow); border-color: var(--yellow); box-shadow: var(--control-edge); font-weight: 700; }
-@media (hover: hover) { .study-tabs button:hover { border-color: var(--accent); } }
+@media (hover: hover) { .study-tabs button[aria-selected="false"]:hover { background: var(--card); border-color: var(--border); } }
 .study-columns { display: grid; gap: 1rem; align-items: center; }
 .study-columns > * { min-width: 0; }
 .study-plate svg { display: block; width: 100%; height: auto; }
