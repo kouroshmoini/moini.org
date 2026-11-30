@@ -24,7 +24,7 @@ layout: default
   <div class="report-layout">
     <details class="report-contents" open>
       <summary>In this report <span class="reading-time">{{ content | strip_html | number_of_words | divided_by: 200 | plus: 1 }} min read</span></summary>
-      <nav aria-label="Report sections"><ol>{% for section in page.sections %}<li><a href="#{{ section.id }}">{{ section.title | escape }}</a></li>{% endfor %}</ol></nav><button class="text-link copy-section" type="button" hidden>Copy section link</button><span class="copy-status" role="status"></span>
+      <nav aria-label="Report sections"><ol>{% for section in page.sections %}<li><a href="#{{ section.id }}">{{ section.title | escape }}</a></li>{% endfor %}</ol></nav><button class="text-link copy-section" type="button" hidden>{% include control-icon.html name="copy" %} Copy section link</button><span class="copy-status" role="status"></span>
     </details>
     <div class="report-content" id="report-content">{{ content }}</div>
   </div>

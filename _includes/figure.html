@@ -2,7 +2,7 @@
 <figure class="report-figure{% if include.class %} {{ include.class }}{% endif %}">
   <div class="figure-art">
     <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy"{% if dimensions %} width="{{ dimensions.width }}" height="{{ dimensions.height }}"{% elsif include.width %} width="{{ include.width }}" height="{{ include.height }}"{% endif %}>
-    <a class="image-enlarge" href="{{ include.src | relative_url }}" data-image-viewer aria-label="Enlarge: {{ include.alt | escape }}">Enlarge ↗</a>
+    <a class="image-enlarge" href="{{ include.src | relative_url }}" data-image-viewer aria-label="Enlarge: {{ include.alt | escape }}">{% include control-icon.html name="expand" %} Enlarge</a>
   </div>
   {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
 </figure>

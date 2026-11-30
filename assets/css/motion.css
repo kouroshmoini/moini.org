@@ -32,13 +32,29 @@
   .nav a[aria-current]::after { display: none; }
   .nav a:focus-visible::after { transform: scaleX(1); }
   .text-link span, .row-arrow, .figure-action { transition: transform var(--motion-fast) var(--motion-out); }
-  .button:active, .icon-button:active { transform: scale(.97); }
   @media (hover: hover) and (pointer: fine) {
     .work-card:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 26px -20px #102e3455; }
-    .button:hover { transform: translateY(-1px); }
     .nav a:hover::after { transform: scaleX(1); }
     a:hover .row-arrow, a:hover .figure-action, .text-link:hover span { transform: translate(2px, -2px); }
     .related-projects a:hover { transform: translateY(-2px); border-color: var(--accent); }
+  }
+}
+/* Give mouse, touch and keyboard users distinct, immediate feedback. */
+:where(.button, .icon-button, .image-enlarge, .study-tabs button, .back-top, .print-button, .copy-section, .ambient-map-toggle, .image-actions button, .street-playback):not(:disabled):active {
+  filter: brightness(.9);
+}
+:is(.button, .icon-button, .study-tabs button, .image-enlarge, .text-link, .post-entry a, .related-projects a, .report-contents a, .search-results a):focus-visible {
+  outline: 3px solid var(--gold-text);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.button-primary, .icon-button, .image-enlarge, .image-actions button, .print-button, .copy-section):not(:disabled):hover {
+    filter: brightness(1.05);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.button, .icon-button, .image-enlarge, .study-tabs button, .back-top, .print-button, .copy-section, .ambient-map-toggle, .image-actions button, .street-playback):not(:disabled):active {
+    translate: 0 1px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

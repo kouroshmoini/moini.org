@@ -6,7 +6,7 @@
         <source src="{{ '/assets/uploads/chinatown-gateway/corridor-day-night.mp4' | relative_url }}" type="video/mp4">
       </video>
       <img class="corridor-film-fallback" data-src="{{ '/assets/uploads/chinatown-gateway/corridor-motion-' | relative_url }}" data-parts="13" width="1664" height="960" alt="" hidden>
-      <a class="image-enlarge" data-image-viewer href="{{ '/assets/uploads/chinatown-gateway/chinatown-corridor-map.jpg' | relative_url }}" aria-label="Enlarge corridor map">Enlarge ↗</a>
+      <a class="image-enlarge" data-image-viewer href="{{ '/assets/uploads/chinatown-gateway/chinatown-corridor-map.jpg' | relative_url }}" aria-label="Enlarge corridor map">{% include control-icon.html name="expand" %} Enlarge</a>
       {% for point in site.data.project_interactions.chinatown %}
       <a class="map-hotspot map-hotspot-{{ point.number }}" href="{{ '/assets/uploads/chinatown-gateway/' | append: point.image | relative_url }}" data-intervention="{{ point.id }}" aria-label="{{ point.number }}. {{ point.title }}"><span aria-hidden="true">{{ point.number }}</span><img class="map-stop-thumbnail" id="photo-{{ point.id }}" src="{{ '/assets/uploads/chinatown-gateway/' | append: point.image | relative_url }}" alt="{{ point.alt | escape }}"></a>
       {% endfor %}

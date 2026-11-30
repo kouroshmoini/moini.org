@@ -271,6 +271,14 @@ async function checkPlanningFigures(page, base) {
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('.theme-icon:not([hidden])').count(),1);
       await page.locator('#openSearch').click();
+      await page.locator('#searchResults a').first().waitFor();
+      await page.locator('#searchInput').press('ArrowDown');
+      assert.ok(await page.locator('#searchResults a').first().evaluate(el => el === document.activeElement));
+      await page.keyboard.press('ArrowUp');
+      assert.ok(await page.locator('#searchInput').evaluate(el => el === document.activeElement));
+      await page.keyboard.press('Escape');
+      await page.locator('#openSearch').focus();
+      await page.keyboard.press('Control+k');
       await page.locator('#searchInput').fill('Chinatown');
       await page.locator('#searchResults a').first().waitFor();
       assert.equal(await page.locator('#searchInput').evaluate(e=>getComputedStyle(e).fontSize),'16px');
