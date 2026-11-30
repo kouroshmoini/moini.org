@@ -14,7 +14,7 @@ html.modal-open body { position: fixed; width: 100%; overflow: hidden; }
 .image-actions { display: flex; justify-content: flex-end; gap: .35rem; }
 .image-actions button {
   width: 44px; height: 44px; padding: 0; color: var(--yellow-ink); background: var(--yellow);
-  border: 0; border-radius: 50%; font: 400 1.55rem/1 var(--sans); cursor: pointer;
+  border: 0; border-radius: var(--control-corners); box-shadow: var(--control-edge); font: 400 1.55rem/1 var(--sans); cursor: pointer;
 }
 .image-actions button:disabled { opacity: .35; }
 .image-actions button:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px var(--yellow-ink); }

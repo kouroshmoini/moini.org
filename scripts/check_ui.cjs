@@ -145,6 +145,13 @@ async function checkPlanningFigures(page, base) {
               });
             });
             assert.deepEqual(fonts, ['DM Sans', 'Bricolage Grotesque', 'Bricolage Grotesque']);
+            if (i === 0) {
+              const dateStyle = await page.locator('.entry-date').first().evaluate(el => {
+                const style = getComputedStyle(el);
+                return [style.fontFamily.split(',')[0].replace(/["']/g, '').trim(), style.color];
+              });
+              assert.deepEqual(dateStyle, ['Bricolage Grotesque', theme === 'dark' ? 'rgb(242, 202, 69)' : 'rgb(119, 85, 0)']);
+            }
             if (i >= 3) {
               const figures = await page.locator('.post-hero img, .report-figure .figure-art > img, .corridor-film-poster, .network-frame svg, .market-frame img').all();
               const prose = await page.locator('.report-content > p').first().boundingBox();
