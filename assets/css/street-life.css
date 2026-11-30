@@ -19,7 +19,7 @@
 .street-playback {
   position: absolute; top: .65rem; right: .65rem; z-index: 1;
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-  padding: 0; border: 0; border-radius: 50%; isolation: isolate;
+  padding: 0; border: 0; border-radius: var(--control-corners); isolation: isolate;
   background: transparent; color: var(--yellow-ink);
 }
 .street-playback::before {
