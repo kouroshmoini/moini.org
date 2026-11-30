@@ -36,7 +36,7 @@
 @media (max-width: 44rem) {
   html { scroll-padding-top: calc(6rem + env(safe-area-inset-top)); }
   .header-inner { display: flex !important; flex-wrap: wrap; min-height: 4.5rem; padding-block: .6rem; gap: .4rem; }
-  .header-tools { margin-left: auto; gap: 0; flex-shrink: 0; }
+  .header-tools { margin-left: auto; flex-shrink: 0; }
   .wordmark { min-width: 0; white-space: normal; }
   .nav { order: 3; width: 100%; flex-basis: 100%; justify-content: space-between; }
   .nav-ready .header-inner { position: relative; flex-wrap: nowrap; }
