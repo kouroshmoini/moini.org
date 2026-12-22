@@ -18,11 +18,11 @@ const routes = [
   '/2025/04/14/muskrat-falls-a-case-study-in-megaproject-mismanagement/'
 ];
 const sizes = [
-  {name:'laptop',width:1280,height:800,minPageWidth:1150,minReportWidth:900},
-  {name:'desktop',width:1440,height:1000,minPageWidth:1300,minReportWidth:980},
+  {name:'laptop',width:1280,height:800,minPageWidth:940,minReportWidth:800},
+  {name:'desktop',width:1440,height:1000,minPageWidth:1050,minReportWidth:880},
   {name:'short-desktop',width:1920,height:720},
-  {name:'full-hd',width:1920,height:1080,minPageWidth:1700,minReportWidth:1200},
-  {name:'wide',width:2560,height:1440,minPageWidth:2050,minReportWidth:1300},
+  {name:'full-hd',width:1920,height:1080,minPageWidth:1400,minReportWidth:1080},
+  {name:'wide',width:2560,height:1440,minPageWidth:1500,minReportWidth:1150},
   {name:'tablet',width:768,height:1024},
   {name:'small-phone',width:320,height:568},
   {name:'iphone-se',width:375,height:667},
